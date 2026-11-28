@@ -18,7 +18,8 @@ outside that scope. Native usage closed at 0/4. Production remains NO-GO.
 nonproduction inspection.** See the
 [owner decision](docs/campaigns/stage6e-progress.md).
 
-**Stage 6 technically complete for the local lab, pending owner acceptance.** The current
+**Stage 6 accepted and closed for the documented Docker, Kubernetes,
+Argo CD and GitOps disposable, single-node, nonproduction lab.** The current
 [technical assessment](docs/stage6-k8s-gitops-assessment.md) covers the
 tested Docker hybrid and the Kubernetes and Argo CD integration lab.
 The [earlier narrowed assessment](docs/stage6-technical-assessment.md)

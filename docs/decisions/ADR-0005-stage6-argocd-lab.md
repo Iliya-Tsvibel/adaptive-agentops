@@ -1,6 +1,9 @@
 # ADR-0005 — Co-located Kubernetes and scoped Argo CD lab
 
-**TESTED in the disposable lab on 2026-11-28. Formal owner acceptance pending. Production NO-GO.**
+**ACCEPTED for the documented disposable, single-node, nonproduction lab.
+Production NO-GO.** The lab was tested on 2026-11-28. The
+[owner decision](../campaigns/stage6-k8s-gitops-progress.md) records
+the exact accepted implementation and assessed main.
 
 The owner reopened Kubernetes and GitOps implementation after the
 [earlier feasibility decision](ADR-0004-stage6-kubernetes-topology.md)

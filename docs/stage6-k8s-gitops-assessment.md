@@ -1,6 +1,7 @@
 # Stage 6 Kubernetes and Argo CD assessment
 
-**TECHNICALLY COMPLETE — PENDING OWNER ACCEPTANCE. Production NO-GO.**
+**OWNER ACCEPTED AND CLOSED — DISPOSABLE, SINGLE-NODE, NONPRODUCTION LAB.
+Production NO-GO.** See the [formal owner decision](campaigns/stage6-k8s-gitops-progress.md).
 
 This campaign follows the earlier [narrowed Stage 6 assessment](stage6-technical-assessment.md).
 It retains the [tested Docker hybrid](stage6d-technical-assessment.md) and
@@ -102,9 +103,11 @@ namespace installer at its exact commit and checksum. The Docker image
 build uses the reviewed repository tree, pinned Python image and
 hash-pinned wheels. Teardown removes the Git container and kind cluster.
 
-### Accepted scope recommendation
+### Accepted scope
 
-Recommend formal acceptance of the full local nonproduction roadmap lab.
+The owner accepted the documented Docker, Kubernetes, Argo CD and GitOps
+lab at implementation `33e8fee62c77100ddd6b59c6898844258268670c` and
+assessed main `39279e67e0d43733debfced545e9927fe2a8d2c5`.
 The tested Docker hybrid remains bound to its original revision
 `af410f24e353b466657006fb5d14a92125ee7382` with 3/3 Docker, 32/32
 distinct Stage 4 and 7/7 Stage 6.E markers. Application runtime,
@@ -163,8 +166,10 @@ production Kubernetes administrator resistance.
 
 ## Proposed MasterBrief delta
 
-Record the full Stage 6 local lab as technically complete and pending
-owner acceptance. Cite the preserved Docker baseline, run 6 at
-`33e8fee62c77100ddd6b59c6898844258268670c`, and its actual Kubernetes and
-Argo CD reconciliation evidence. Preserve the prior narrowed decision
-as history. Record 6/8 fresh runs spent and Production NO-GO.
+Record Stage 6 as owner accepted and closed for the documented Docker,
+Kubernetes, Argo CD and GitOps disposable, single-node, nonproduction lab.
+Cite run 6 and its 11/11 distinct checks at
+`33e8fee62c77100ddd6b59c6898844258268670c` and assessed main
+`39279e67e0d43733debfced545e9927fe2a8d2c5`. Preserve historical Docker
+and native Linux evidence. Record 6/8 runs used, both unused authorizations
+expired, and Production NO-GO.

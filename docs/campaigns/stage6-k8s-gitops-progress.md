@@ -1,6 +1,27 @@
 # Stage 6 Kubernetes and Argo CD campaign
 
-**TECHNICALLY COMPLETE — PENDING OWNER ACCEPTANCE. Production NO-GO.**
+**OWNER ACCEPTED AND CLOSED — DISPOSABLE, SINGLE-NODE, NONPRODUCTION LAB.
+Production NO-GO.**
+
+The owner communicated the formal decision directly outside GitHub. It covers
+the documented Stage 6 Docker, Kubernetes, Argo CD and GitOps lab. The accepted
+Kubernetes and Argo CD implementation is
+`33e8fee62c77100ddd6b59c6898844258268670c`. The final assessed main was
+`39279e67e0d43733debfced545e9927fe2a8d2c5`.
+
+The decision cites 11/11 distinct Kubernetes and Argo CD runtime checks,
+preserved historical Docker and native Linux evidence, actual Git sync and
+Git-driven change, live drift correction, admission denial, and retained
+replay claims, historical UNKNOWN and audited inspection across supported Pod
+replacement. Required CI, independent agent reviews, and verified PR and
+squash-merge tree correspondence support the decision.
+
+Production readiness, fully autonomous service lifecycle, multi-node
+recovery, arbitrary snapshot rollback safety, remote identity, multi-tenancy,
+tamper-resistant audit, and external exactly-once execution remain outside
+the accepted scope.
+
+## Campaign history
 
 The owner reopened the narrowed Stage 6 disposition and required Docker,
 Kubernetes, Argo CD and live GitOps. Verified starting GitHub main was
@@ -28,7 +49,7 @@ fresh disposable acceptance runs. No earlier allowance transferred.
 | 5 | `970900e714cbdcbbb3414ea99f9b573f7507ad77` · [46152094418](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/46152094418/job/141000734930) | Setup and Git preflight passed. Initial Argo status stayed empty, so no application markers ran. | 3 |
 | 6 | `33e8fee62c77100ddd6b59c6898844258268670c` · [46152784207](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/46152784207/job/141002827322) | Passed 11/11 distinct markers. Exact Git-driven Kubernetes/Argo proof, admission denial, retained state, and absent-state startup denial. | 2 |
 
-Campaign closed at **6/8**. No unused authority carries forward.
+Campaign closed at **6/8**. Both unused authorizations expired.
 Additional spending was **$0**.
 
 The [technical assessment](../stage6-k8s-gitops-assessment.md) binds claims

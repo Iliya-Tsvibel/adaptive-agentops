@@ -210,7 +210,7 @@ class GitSource:
         return repo
 
 
-def observe(revision, note):
+def observe(revision, note, *, initial=False):
     def synced():
         app = get("application", "aao", ARGO).get("status", {})
         if app.get("sync", {}).get("revision") != revision or app["sync"]["status"] != "Synced":
@@ -218,11 +218,31 @@ def observe(revision, note):
         deployment = get("deployment", NAME, NS)
         return (deployment["metadata"]["annotations"].get("aao.example/lab-note") == note)
     try:
-        wait_for(f"Argo Synced at {revision} with note={note}", synced)
+        wait_for(f"Argo Synced at {revision} with note={note}", synced, seconds=240 if initial else 150)
     except RuntimeError:
         status = get("application", "aao", ARGO).get("status", {})
         print(json.dumps({field: status.get(field) for field in ("sync", "conditions", "operationState")}),
               flush=True)
+        if initial:
+            pods = json.loads(k("-n", ARGO, "get", "pods", "-o", "json").stdout)["items"]
+            for pod in pods:
+                containers = pod.get("status", {}).get("containerStatuses", [])
+                print(pod["metadata"]["name"],
+                      [(item["name"], item["ready"], item["restartCount"]) for item in containers],
+                      flush=True)
+            captured = k("-n", ARGO, "logs", "statefulset/argocd-application-controller",
+                         "--tail=35", check=False)
+            # Emit controller scheduling and connectivity errors without credential-bearing fields.
+            for line in captured.stdout.splitlines():
+                try:
+                    event = json.loads(line)
+                except ValueError:
+                    continue
+                message = event.get("msg", "")
+                if event.get("level") in {"error", "warning", "fatal"} and not any(
+                    word in message.lower() for word in ("token", "authorization", "bearer", "credential")
+                ):
+                    print(message[:400], flush=True)
         raise
     print(f"Argo Synced {revision} lab-note={note}", flush=True)
 
@@ -255,7 +275,8 @@ def main():
     initial = source.commit("initial")
     repo = source.serve(initial)
     argo(install, repo, initial)
-    observe(initial, "initial")
+    k("-n", ARGO, "annotate", "application", "aao", "argocd.argoproj.io/refresh=normal", "--overwrite")
+    observe(initial, "initial", initial=True)
     reconcile_role(False)
     verify_rbac()
     k("-n", ARGO, "patch", "application", "aao", "--type=merge", "-p",

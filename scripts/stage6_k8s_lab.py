@@ -161,7 +161,7 @@ def argo(install, repo, revision):
     }), resource(api, "Application", "aao", ARGO, spec={
         "project": "aao", "source": {"repoURL": repo, "path": "workload", "targetRevision": revision},
         "destination": {"server": SERVER, "namespace": NS},
-        "syncPolicy": {"automated": {"prune": False, "selfHeal": True}},
+        "syncPolicy": {"automated": {"prune": False, "selfHeal": True}, "retry": {"limit": 0}},
     }))
 
 
@@ -274,13 +274,40 @@ def main():
     observe(changed, "changed")
     print("PASS Argo corrected observed live drift", flush=True)
 
+    safe = get("deployment", NAME)
+    # Prove the guard before publishing the prohibited Git revision.
+    policy_check = k("-n", NS, "--as", f"system:serviceaccount:{NS}:{ACCOUNT}",
+                     "patch", "deployment", NAME, "--dry-run=server", "--type=json", "-p",
+                     '[{"op":"add","path":"/spec/template/spec/containers/0/securityContext/privileged","value":true}]',
+                     check=False)
+    if not policy_check.returncode or "AAO Deployment spec is frozen" not in policy_check.stderr:
+        raise RuntimeError(f"Admission preflight did not deny the edit: {policy_check.stderr[-800:]}")
     denied = source.commit("prohibited", prohibited=True)
+
     def rejected():
-        operation = get("application", "aao", ARGO).get("status", {}).get("operationState", {})
-        return (operation.get("syncResult", {}).get("revision") == denied and
-                operation.get("phase") in {"Error", "Failed"} and
-                "AAO Deployment spec is frozen" in json.dumps(operation))
-    wait_for("admission denial of prohibited Git revision", rejected)
+        status = get("application", "aao", ARGO).get("status", {})
+        operation = status.get("operationState", {})
+        attempted = operation.get("operation", {}).get("sync", {}).get("revision")
+        result = operation.get("syncResult", {})
+        reported = status.get("sync", {}).get("revision")
+        evidence = {"operation": operation, "conditions": status.get("conditions", [])}
+        if denied in {attempted, result.get("revision"), reported} and (
+            "AAO Deployment spec is frozen" in json.dumps(evidence)
+        ):
+            return evidence
+        return None
+
+    try:
+        observed = wait_for("admission denial of prohibited Git revision", rejected)
+    except RuntimeError:
+        status = get("application", "aao", ARGO).get("status", {})
+        print(json.dumps({key: status.get(key) for key in ("sync", "conditions", "operationState")}),
+              flush=True)
+        raise
+    held = get("deployment", NAME)
+    if held["spec"] != safe["spec"] or held["metadata"]["uid"] != safe["metadata"]["uid"]:
+        raise RuntimeError("A prohibited Git revision changed the protected Deployment")
+    print(f"Argo admission evidence {denied}: {json.dumps(observed)}", flush=True)
     print(f"PASS Argo prohibited Git revision {denied} rejected by admission", flush=True)
     restored = source.commit("restored")
     observe(restored, "restored")

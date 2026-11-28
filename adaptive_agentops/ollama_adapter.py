@@ -14,6 +14,7 @@ import httpx
 
 from adaptive_agentops.agent_observations import build_agent_observation
 from adaptive_agentops.agent_proposals import ProposalResult, parse_agent_proposal
+from adaptive_agentops.mock_adapter import DemoApiHealth
 
 _ENDPOINT = "http://127.0.0.1:11434/api/chat"
 _MODEL = "qwen3.5:2b-q4_K_M"
@@ -121,6 +122,11 @@ async def request_local_agent_decision(health_result: object) -> LocalDecisionRe
     observation = build_agent_observation(health_result)
     if observation is None:
         return LocalDecisionResult(error=LocalDecisionError.NO_OBSERVATION)
+    return await _request_local_observation_decision(observation)
+
+
+async def _request_local_observation_decision(observation: DemoApiHealth) -> LocalDecisionResult:
+    """Transport for a typed observation already captured by trusted orchestration."""
     observation_text = json.dumps(observation.model_dump(), ensure_ascii=False,
                                   sort_keys=True, separators=(",", ":"))
     if len(observation_text.encode("utf-8")) > _MAX_OBSERVATION_BYTES:

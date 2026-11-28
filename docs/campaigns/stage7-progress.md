@@ -65,3 +65,19 @@ Record the implemented Stage 7 synthetic Incident Investigation CLI, its
 two-source evidence mediation and typed proposal, the reviewed 36-case
 deterministic result, and limited Ollama evaluation. Mark fresh native
 integration pending and Production NO-GO. Preserve Stage 6 acceptance.
+
+## Stage 7.N staging candidate
+
+The [Stage 7.N contract](../tasks/stage7/native-contract.md) defines the
+fresh-disposable fixture, permitted files, and expected native checks.
+The new profile stages exact source files, with its own mode and workflow.
+The positive submission is derived in the native probe from the actual
+Stage 7 incident report under the Agent UID. The Stage 6.E fixture
+provides separate approval, lost acknowledgement, replay denial and
+audited historic inspection. Earlier workflow profiles retain their
+original source lists and default fixture flow.
+
+This package changes test staging and evidence only. No Stage 7.N
+privileged workflow was dispatched. 0/4 runs used, $0 additional spend.
+Stage 7 remains CONDITIONAL pending a separately authorized native run
+and formal owner acceptance.

@@ -11,9 +11,6 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict
 
-from adaptive_agentops.agent_proposals import ProposalStatus
-from adaptive_agentops.mock_adapter import DemoApiHealth
-from adaptive_agentops.ollama_adapter import _request_local_observation_decision
 from adaptive_agentops.tool_requests import EmptyArguments, MockRestartServiceProposal
 
 
@@ -80,6 +77,12 @@ def _read(raw, fixture_name, fixture, incident_id, acquired_at):
     return {**record, "reference": sha256(canonical.encode()).hexdigest()}
 
 
+async def _request_local_observation_decision(observation):
+    from adaptive_agentops.ollama_adapter import _request_local_observation_decision as request
+
+    return await request(observation)
+
+
 async def investigate(fixture_name, *, route=None, local_model=False):
     fixture = FIXTURES[fixture_name]
     incident_id = str(uuid4())
@@ -95,6 +98,9 @@ async def investigate(fixture_name, *, route=None, local_model=False):
         elif proposed_route.tool == "mock.get_logs":
             need_logs = True
     if local_model and health["status"] == "VERIFIED_FIXTURE":
+        from adaptive_agentops.agent_proposals import ProposalStatus
+        from adaptive_agentops.mock_adapter import DemoApiHealth
+
         decision = await _request_local_observation_decision(
             DemoApiHealth(service="demo-api", status=health["value"], reason="Synthetic health fixture"),
         )

@@ -3,6 +3,10 @@
 **DEFER the co-located topology. Reject cross-node UDS and a direct
 Agent-Pod/native lift-and-shift under the current protocol. Production NO-GO.**
 
+The later full-integration campaign opened the disposable lab evaluated in
+[ADR-0005](ADR-0005-stage6-argocd-lab.md). This record retains the earlier
+decision and its scope.
+
 ## Current contract
 
 Stage 4 authenticates a positive peer PID and the configured kernel UID,

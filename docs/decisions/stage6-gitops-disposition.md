@@ -2,6 +2,10 @@
 
 **DEFER runtime GitOps. Production NO-GO.**
 
+The later full-integration campaign opened the disposable lab evaluated in
+[ADR-0005](ADR-0005-stage6-argocd-lab.md). This record retains the earlier
+decision and its scope.
+
 The tested profile uses native trusted services and a disposable Docker
 Agent launch. Reviewed Git already records exact source, workflow and
 image inputs. Required CI has no standing deployment role. There is no

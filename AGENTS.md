@@ -6,10 +6,10 @@ Stage 3 is LOCAL MVP ACCEPTED. **Stage 4 (ADR-0001 D01–D10) is formally ACCEPT
 local, nonproduction scope. The native campaign closed at 2/8 runs. All six
 unused authorizations expired and confer no transferable execution authority.
 See the owner decision in `docs/campaigns/stage6e-progress.md`.
-Stage 6 is technically complete for the tested local Docker Agent hybrid.
-Kubernetes and runtime GitOps are deferred. Formal Stage 6.D and Stage 6
-acceptance remain with the owner. No unused privileged execution authority
-carries forward. See `docs/campaigns/stage6-completion-progress.md`.
+The Stage 6 Kubernetes and Argo CD lab follows the tested local Docker
+Agent hybrid. Formal Stage 6.D and Stage 6 acceptance remain with the owner.
+No unused privileged execution authority carries forward. See
+`docs/campaigns/stage6-k8s-gitops-progress.md`.
 
 ## Source of truth
 

@@ -18,10 +18,11 @@ outside that scope. Native usage closed at 0/4. Production remains NO-GO.
 nonproduction inspection.** See the
 [owner decision](docs/campaigns/stage6e-progress.md).
 
-**Stage 6 technically complete for the tested Docker Agent hybrid, pending
-owner acceptance.** Kubernetes and runtime GitOps are deferred, and the
-owner retains the final scope decision. See the
-[technical assessment](docs/stage6-technical-assessment.md).
+**Stage 6 technically complete for the local lab, pending owner acceptance.** The current
+[technical assessment](docs/stage6-k8s-gitops-assessment.md) covers the
+tested Docker hybrid and the Kubernetes and Argo CD integration lab.
+The [earlier narrowed assessment](docs/stage6-technical-assessment.md)
+remains available as campaign history. Production remains NO-GO.
 
 The remaining Stage 2/3 sections below describe the historical **legacy/demo profile**, not the hardened local security guarantee. Study the engineering choices in [Interview Lab — Stages 0–4](docs/interview/README.md), and consult [ADR-0001](docs/decisions/ADR-0001-stage4-identity-boundaries.md) for accepted Stage 4 decisions.
 

@@ -181,7 +181,7 @@ class GitSource:
         document = json.loads(json.dumps(self.document))
         document["metadata"]["annotations"]["aao.example/lab-note"] = note
         if prohibited:
-            document["spec"]["template"]["spec"]["containers"][0]["securityContext"]["privileged"] = True
+            document["spec"]["template"]["spec"]["automountServiceAccountToken"] = True
         (self.root / "workload/deployment.json").write_text(json.dumps(document))
         args = ("git", "-C", str(self.root))
         run(*args, "add", "workload/deployment.json")
@@ -278,7 +278,7 @@ def main():
     # Prove the guard before publishing the prohibited Git revision.
     policy_check = k("-n", NS, "--as", f"system:serviceaccount:{NS}:{ACCOUNT}",
                      "patch", "deployment", NAME, "--dry-run=server", "--type=json", "-p",
-                     '[{"op":"add","path":"/spec/template/spec/containers/0/securityContext/privileged","value":true}]',
+                     '[{"op":"add","path":"/spec/template/spec/automountServiceAccountToken","value":true}]',
                      check=False)
     if not policy_check.returncode or "AAO Deployment spec is frozen" not in policy_check.stderr:
         raise RuntimeError(f"Admission preflight did not deny the edit: {policy_check.stderr[-800:]}")

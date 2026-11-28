@@ -37,6 +37,21 @@ A blocked result requires investigation before relying on the affected gate.
 
 ## Build, review, validate, and hand off
 
+One Campaign Coordinator owns the approved lifecycle. Launch required
+independent reviewers automatically in separate, enforced read-only contexts,
+with approval escalation disabled and no publication or privileged execution
+authority. Use separate Security and Correctness reviewers when the campaign
+requires both. Security-sensitive changes need independent review before
+commit or push. Missing or inconclusive required review blocks publication.
+Run affected reviews again after material changes, within the two-round
+budget shared by review and CI. Record actual failures and repairs.
+
+Continue ordinary authorized work through review, CI and verification.
+Stop the affected path at an authorization, security, infrastructure or
+exhausted-repair gate. Campaign authority cannot expand privileges, authorize
+production, resume mutation after untrusted restoration, or retry an
+uncertain dispatch.
+
 1. **Builder:** Create one isolated worktree at the verified base. Implement only the allowlisted changes. Run focused and full unprivileged regressions as applicable. Include actual commands and results.
 2. **Independent Reviewer:** Inspect the exact diff against the approved base, contract, security assumptions, and test evidence. Return severity, file and line, impact, remediation, and a GO or NO-GO verdict. The Reviewer stays read-only.
 3. **Repair and local CI:** Use at most two repair cycles total across review and CI. Keep repairs within scope, repeat affected checks, and ask the same independent Reviewer to assess material changes. Never reuse an earlier verdict for a materially different diff.

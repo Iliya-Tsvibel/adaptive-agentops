@@ -39,7 +39,7 @@ def prepare(legacy):
         yield *paths, audit, endpoint
 
 
-def run(legacy, agent, operator, controller_dir, target_dir, target, audit, inspector):
+def run(legacy, agent, operator, controller_dir, target_dir, target, audit, inspector, *, incident_proposal=None):
     stage47_probe = PROBE.with_name("stage47_native_probe.py")
     control_groups = (legacy.PROPOSERS, OPERATORS, legacy.DISPATCHERS)
 
@@ -59,17 +59,33 @@ def run(legacy, agent, operator, controller_dir, target_dir, target, audit, insp
                        f"Stage 6.E subprocess failed (exit {result.returncode}): {result.stderr[:500]}")
         return result.stdout.strip()
 
-    def action(method, pending=None):
+    def action(method, pending=None, *, uid=APPROVER):
         args = (method,) if pending is None else (method, json.dumps(pending))
-        return json.loads(invoke(APPROVER, (OPERATORS,), stage47("action", *args)))
+        return json.loads(invoke(uid, (OPERATORS,), stage47("action", *args)))
 
     def start_dispatch(target_mode, target_exit):
         with legacy.listening_process(stage47("server"), legacy.CONTROL, agent,
                                       groups=control_groups, additional_paths=(operator,)) as control:
+            if incident_proposal is not None:
+                legacy.require(incident_proposal(legacy.AGENT, "demo-api") is False,
+                               "A Stage 7 proposal received authority without a grant")
             grant = json.loads(invoke(OPERATOR, (OPERATORS,), stage47("grant", "ISSUE", "60")))
-            allowed = json.loads(invoke(legacy.AGENT, (legacy.PROPOSERS,), stage47("proposal", "demo-api")))
+            if incident_proposal is None:
+                allowed = json.loads(invoke(legacy.AGENT, (legacy.PROPOSERS,), stage47("proposal", "demo-api")))
+            else:
+                legacy.require(incident_proposal(legacy.TARGET, "demo-api") is False,
+                               "Wrong UID submitted Stage 7 proposal")
+                legacy.require(incident_proposal(legacy.AGENT, "outside-scope") is False,
+                               "Stage 7 granted an out-of-scope action")
+                allowed = incident_proposal(legacy.AGENT, "demo-api")
             legacy.require(grant[0] == "ACTIVE" and allowed, "Setup did not authorize the proposal")
             pending = action("INSPECT_ACTION")
+            if incident_proposal is not None:
+                legacy.require(pending["tool"] == "mock.restart_service" and pending["resource"] == "demo-api",
+                               "Pending scope differs from the Stage 7 incident")
+                legacy.require(action("APPROVE", pending, uid=OPERATOR) is None
+                               and action("DISPATCH", pending) is None,
+                               "Stage 7 bypassed separate approval")
             legacy.require(action("APPROVE", pending) == "APPROVED", "Setup approval failed")
             with legacy.listening_process(command(target_mode), legacy.TARGET, target,
                                           groups=(legacy.DISPATCHERS,)) as process:

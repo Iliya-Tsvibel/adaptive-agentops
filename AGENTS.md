@@ -28,7 +28,11 @@ expired. Production remains NO-GO. See
 - Fail closed on authentication, authorization, binding, expiry, required audit, and ambiguous persistence failures. A recorded proposal decision grants no execution authority.
 - Protect existing Stage 2 and Stage 3 contracts and accepted Stage 4 boundaries. Independent security review precedes changes to security rules, identities, authorization, or credential handling being committed or pushed.
 
-## Builder and independent Reviewer
+## Campaign Coordinator, Builder and independent reviewers
+
+One Campaign Coordinator owns the full approved lifecycle through verification
+and publication gates. The Coordinator launches required independent reviews
+in separate enforced read-only contexts without routine owner approvals.
 
 The Builder confirms the approved task, exact base, and file scope, creates an
 isolated worktree, and makes minimal changes. Run relevant deterministic
@@ -38,6 +42,9 @@ The independent Reviewer inspects the exact diff, approved contract, threat
 assumptions, and evidence. The Reviewer stays read-only, reports findings
 with severity and reproducible evidence, and recommends GO or NO-GO. The
 Builder may repair only in-scope findings and must revalidate any repair.
+Bind every review to the exact base, staged tree and binary diff SHA-256.
+Material changes invalidate prior review. Use at most two total repair
+rounds across review and CI. Record actual reviews, tests and approvals.
 Follow the [developer loop](docs/developer-loop.md) for review and publication.
 
 ## Authority and stop conditions

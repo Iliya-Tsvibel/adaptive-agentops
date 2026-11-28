@@ -46,3 +46,15 @@ actual Kubernetes and Argo observations.
 [Historical Kubernetes evaluation](../../decisions/ADR-0004-stage6-kubernetes-topology.md) ·
 [Kubernetes shared process namespace](https://kubernetes.io/docs/tasks/configure-pod-container/share-process-namespace/) ·
 [Argo CD installation](https://argo-cd.readthedocs.io/en/stable/operator-manual/installation/)
+
+## Reproduce the disposable integration
+
+Use the reviewed main-only
+[acceptance workflow](../../../.github/workflows/stage6-k8s-gitops.yml)
+under a fresh explicit dispatch authorization. Provide the exact reviewed
+main SHA as `expected_sha`. The workflow verifies upstream checksums,
+builds the lab Docker image, creates a single kind node, loads the image,
+and runs `scripts/stage6_k8s_lab.py`. The test bootstrap applies cluster
+admission, storage and Argo administration. Argo applies the application
+Deployment from the isolated Git repository. Teardown removes the Git
+container and kind cluster, including the disposable backing directories.

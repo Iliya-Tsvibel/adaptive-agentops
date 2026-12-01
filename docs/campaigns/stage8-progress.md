@@ -1,0 +1,7 @@
+# Stage 8 progress
+
+**P8.1 OWNER ACCEPTED & CLOSED for the local synthetic read-scope demonstration.** Stage 7 base e621eaf98478e677b9c87f7262680a30a93cfdad. [PR 60](https://github.com/Iliya-Tsvibel/adaptive-agentops/pull/60) head a264fe78748dfa6b710ce627acce8bcc5b8714a0, protected squash 167cda353e4451be7952cbe91388351f37a99009, verified main tree 9d0aa5c9a8c5a0ad051eea5454e95c056fde0264. [CI test job](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/46702036502/job/142837913832) reported 1,932 passed and one warning. Builder focused suite: 143 passed. Advisory Cloud reviewer reconstructed the exact candidate and returned Security GO and Correctness GO after repair cycle 1; pytest was unavailable to that reviewer. Reviewer isolation was unverified.
+
+One agent read demo-api health; the same agent's other-resource request produced a denial and zero additional adapter calls. Incident-level isolation within a resource, a shared per-request correlation ID, durable audit recovery, production deployment and live cloud IAM were not demonstrated. Unsupported profile rejection was in the harness. Production and post-restore mutation remain NO-GO. D1 unattended publication is unaccepted. ADR-0006 remains PROPOSED.
+
+**P8.2 offline candidate, independent review pending.** See [identity contract](../tasks/stage8/identity.md). No authority to publish or advance deployment accompanies this candidate.

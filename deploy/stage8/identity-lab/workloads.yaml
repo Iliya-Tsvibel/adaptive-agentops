@@ -1,0 +1,183 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: agent
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {role: agent}
+  template:
+    metadata:
+      labels: {role: agent}
+    spec:
+      serviceAccountName: agent
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: placeholder
+          image: registry.invalid/p82/offline-only:0
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: identity, mountPath: /var/run/p82, readOnly: true}
+      volumes:
+        - name: identity
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: gateway
+                  expirationSeconds: 600
+                  path: token
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gateway
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {role: gateway}
+  template:
+    metadata:
+      labels: {role: gateway}
+    spec:
+      serviceAccountName: gateway
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: placeholder
+          image: registry.invalid/p82/offline-only:0
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: identity, mountPath: /var/run/p82, readOnly: true}
+      volumes:
+        - name: identity
+          projected:
+            sources:
+              - serviceAccountToken:
+                  audience: reader
+                  expirationSeconds: 600
+                  path: token
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: reader
+automountServiceAccountToken: false
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reader
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {role: reader}
+  template:
+    metadata:
+      labels: {role: reader}
+    spec:
+      serviceAccountName: reader
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: placeholder
+          image: registry.invalid/p82/offline-only:0
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-by-default
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ingress-agent-to-gateway
+spec:
+  podSelector:
+    matchLabels: {role: gateway}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {role: agent}
+      ports:
+        - {protocol: TCP, port: 8443}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: egress-agent-to-gateway
+spec:
+  podSelector:
+    matchLabels: {role: agent}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {role: gateway}
+      ports:
+        - {protocol: TCP, port: 8443}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ingress-gateway-to-reader
+spec:
+  podSelector:
+    matchLabels: {role: reader}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {role: gateway}
+      ports:
+        - {protocol: TCP, port: 8443}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: egress-gateway-to-reader
+spec:
+  podSelector:
+    matchLabels: {role: gateway}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {role: reader}
+      ports:
+        - {protocol: TCP, port: 8443}

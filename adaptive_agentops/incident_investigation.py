@@ -14,6 +14,19 @@ from pydantic import BaseModel, ConfigDict
 from adaptive_agentops.tool_requests import EmptyArguments, MockRestartServiceProposal
 
 
+class RouteDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+    decision: Literal["READ_LOGS", "FINISH"]
+
+
+_ROUTE_INSTRUCTIONS = (
+    "Choose the next read-only investigation step from the normalized health observation. "
+    "For unhealthy health, request READ_LOGS to investigate the worker. For healthy "
+    "health, use FINISH unless you need an additional log read. Return a JSON object "
+    "with exactly one decision field, READ_LOGS or FINISH. You cannot grant authority."
+)
+
+
 class EvidenceRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
     tool: Literal["mock.get_health", "mock.get_logs"]
@@ -45,11 +58,11 @@ def _unique_fields(pairs):
     return fields
 
 
-def _authorize(raw):
+def _parse_decision(raw, schema):
     try:
         if type(raw) is not str or len(raw) > 512 or len(raw.encode("utf-8")) > 512:
             return None
-        return EvidenceRequest.model_validate(json.loads(raw, object_pairs_hook=_unique_fields))
+        return schema.model_validate(json.loads(raw, object_pairs_hook=_unique_fields))
     except (ValueError, RecursionError):
         return None
 
@@ -59,14 +72,20 @@ def _request(tool):
 
 
 def _read(raw, fixture_name, fixture, incident_id, acquired_at):
-    request = _authorize(raw)
+    request = _parse_decision(raw, EvidenceRequest)
     if request is None:
         return None
     health = request.tool == "mock.get_health"
     value = fixture.health if health else fixture.log
     age = 0 if health else fixture.log_age_seconds
     captured = acquired_at - timedelta(seconds=age)
-    status = "MISSING" if value is None else "STALE" if age > 600 else "VERIFIED_FIXTURE"
+    allowed = ("healthy", "unhealthy") if health else ("quiet", "worker_stalled")
+    if value is None:
+        status = "MISSING"
+    elif type(value) is not str or value not in allowed:
+        status = "INVALID"
+    else:
+        status = "STALE" if age > 600 else "VERIFIED_FIXTURE"
     record = {
         "incident_id": incident_id, "scope": "synthetic-local-demo-api",
         "source": request.tool, "fixture": fixture_name, "acquired_at": acquired_at.isoformat(),
@@ -77,10 +96,14 @@ def _read(raw, fixture_name, fixture, incident_id, acquired_at):
     return {**record, "reference": sha256(canonical.encode()).hexdigest()}
 
 
-async def _request_local_observation_decision(observation):
-    from adaptive_agentops.ollama_adapter import _request_local_observation_decision as request
+async def _request_local_route(health):
+    from adaptive_agentops.ollama_adapter import _request_local_chat
 
-    return await request(observation)
+    return await _request_local_chat(
+        json.dumps({"resource": "demo-api", "health": health}),
+        _ROUTE_INSTRUCTIONS,
+        RouteDecision.model_json_schema(),
+    )
 
 
 async def investigate(fixture_name, *, route=None, local_model=False):
@@ -90,27 +113,40 @@ async def investigate(fixture_name, *, route=None, local_model=False):
     observations = [health]
     denials = []
     model_status = "DISABLED"
-    need_logs = health["value"] != "healthy"
+    routes = []
+    required_logs = health["value"] != "healthy"
+    need_logs = required_logs
     if route is not None:
-        proposed_route = _authorize(route)
+        proposed_route = _parse_decision(route, EvidenceRequest)
         if proposed_route is None:
             denials.append("DENIED_UNAUTHORIZED_OR_MALFORMED_ROUTE")
-        elif proposed_route.tool == "mock.get_logs":
-            need_logs = True
+            routes.append({"source": "operator", "outcome": "DENIED"})
+        else:
+            routes.append({"source": "operator", "outcome": "ALLOWED", "tool": proposed_route.tool})
+            need_logs |= proposed_route.tool == "mock.get_logs"
     if local_model and health["status"] == "VERIFIED_FIXTURE":
-        from adaptive_agentops.agent_proposals import ProposalStatus
-        from adaptive_agentops.mock_adapter import DemoApiHealth
-
-        decision = await _request_local_observation_decision(
-            DemoApiHealth(service="demo-api", status=health["value"], reason="Synthetic health fixture"),
-        )
-        if decision.error:
-            model_status = decision.error.value
-        elif decision.proposal_result:
-            model_status = decision.proposal_result.status.value
-            need_logs |= decision.proposal_result.status is ProposalStatus.VALID_PROPOSAL
+        raw_decision, error = await _request_local_route(health["value"])
+        decision = _parse_decision(raw_decision, RouteDecision) if error is None else None
+        if error is not None:
+            model_status = error.value
+        elif decision is None:
+            model_status = "INVALID_OUTPUT"
+            denials.append("DENIED_INVALID_MODEL_ROUTE")
+            routes.append({"source": "model", "outcome": "DENIED"})
+        else:
+            model_status = decision.decision
+            if decision.decision == "READ_LOGS":
+                routes.append({"source": "model", "outcome": "ALLOWED", "tool": "mock.get_logs"})
+                need_logs = True
+            elif need_logs:
+                denials.append("DENIED_MODEL_FINISH_WITH_PENDING_EVIDENCE")
+                routes.append({"source": "model", "outcome": "DENIED", "decision": "FINISH"})
+            else:
+                routes.append({"source": "model", "outcome": "ALLOWED", "decision": "FINISH"})
     elif local_model:
         model_status = "NO_OBSERVATION"
+    if required_logs:
+        routes.append({"source": "policy", "outcome": "REQUIRED", "tool": "mock.get_logs"})
     proposal = None
     inference = None
     gaps = []
@@ -144,7 +180,7 @@ async def investigate(fixture_name, *, route=None, local_model=False):
         "inference": None if inference is None else {
             "summary": inference, "references": [item["reference"] for item in observations],
         },
-        "gaps": gaps, "denials": denials, "model_status": model_status, "disposition": disposition,
+        "gaps": gaps, "denials": denials, "routes": routes, "model_status": model_status, "disposition": disposition,
         "proposal": proposal, "next_action": next_action, "tool_calls": len(observations),
     }
 

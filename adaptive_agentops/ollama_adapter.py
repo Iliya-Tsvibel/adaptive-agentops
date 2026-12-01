@@ -75,14 +75,14 @@ def _reject_constant(value: str) -> None:
     raise ValueError("Non-JSON constant")
 
 
-def _parse_response(body: bytes) -> LocalDecisionResult:
+def _parse_chat_response(body: bytes) -> tuple[str | None, LocalDecisionError | None]:
     payload = json.loads(body.decode("utf-8"), object_pairs_hook=_unique_fields,
                          parse_constant=_reject_constant)
-    invalid = LocalDecisionResult(error=LocalDecisionError.INVALID_RESPONSE)
+    invalid = (None, LocalDecisionError.INVALID_RESPONSE)
     if type(payload) is not dict:
         return invalid
     if "error" in payload and payload["error"] is not None:
-        return LocalDecisionResult(error=LocalDecisionError.PROVIDER_ERROR)
+        return None, LocalDecisionError.PROVIDER_ERROR
     if (
         set(payload) - ({"model", "message", "done", "done_reason", "created_at",
                          "error", "logprobs"} | _STATISTICS)
@@ -108,7 +108,7 @@ def _parse_response(body: bytes) -> LocalDecisionResult:
             (type(message["tool_calls"]) is not list or message["tool_calls"]))
     ):
         return invalid
-    return LocalDecisionResult(proposal_result=parse_agent_proposal(message["content"]))
+    return message["content"], None
 
 
 async def request_local_agent_decision(health_result: object) -> LocalDecisionResult:
@@ -129,17 +129,27 @@ async def _request_local_observation_decision(observation: DemoApiHealth) -> Loc
     """Transport for a typed observation already captured by trusted orchestration."""
     observation_text = json.dumps(observation.model_dump(), ensure_ascii=False,
                                   sort_keys=True, separators=(",", ":"))
+    content, error = await _request_local_chat(observation_text, _INSTRUCTIONS, _SCHEMA)
+    if error is not None:
+        return LocalDecisionResult(error=error)
+    return LocalDecisionResult(proposal_result=parse_agent_proposal(content))
+
+
+async def _request_local_chat(
+    observation_text: str, instructions: str, schema: dict,
+) -> tuple[str | None, LocalDecisionError | None]:
+    """Send one bounded request using the fixed loopback transport."""
     if len(observation_text.encode("utf-8")) > _MAX_OBSERVATION_BYTES:
-        return LocalDecisionResult(error=LocalDecisionError.REQUEST_TOO_LARGE)
+        return None, LocalDecisionError.REQUEST_TOO_LARGE
     body = json.dumps({
         "model": _MODEL, "think": False, "stream": False,
         "options": {"temperature": 0, "num_ctx": 2048, "num_predict": 128},
-        "format": _SCHEMA,
-        "messages": [{"role": "system", "content": _INSTRUCTIONS},
+        "format": schema,
+        "messages": [{"role": "system", "content": instructions},
                      {"role": "user", "content": observation_text}],
     }, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
     if len(body) > _MAX_REQUEST_BYTES:
-        return LocalDecisionResult(error=LocalDecisionError.REQUEST_TOO_LARGE)
+        return None, LocalDecisionError.REQUEST_TOO_LARGE
     try:
         async with asyncio.timeout(_DEADLINE_SECONDS):
             async with httpx.AsyncClient(
@@ -152,23 +162,23 @@ async def _request_local_observation_decision(observation: DemoApiHealth) -> Loc
                     "Accept-Encoding": "identity",
                 }) as response:
                     if response.status_code != 200:
-                        return LocalDecisionResult(error=LocalDecisionError.PROVIDER_ERROR)
+                        return None, LocalDecisionError.PROVIDER_ERROR
                     if (
                         response.headers.get("content-type", "").split(";", 1)[0].strip().lower()
                         != "application/json"
                         or response.headers.get("content-encoding", "identity").strip().lower()
                         != "identity"
                     ):
-                        return LocalDecisionResult(error=LocalDecisionError.INVALID_RESPONSE)
+                        return None, LocalDecisionError.INVALID_RESPONSE
                     content = bytearray()
                     async for chunk in response.aiter_raw():
                         if len(content) + len(chunk) > _MAX_RESPONSE_BYTES:
-                            return LocalDecisionResult(error=LocalDecisionError.RESPONSE_TOO_LARGE)
+                            return None, LocalDecisionError.RESPONSE_TOO_LARGE
                         content.extend(chunk)
-                    return _parse_response(bytes(content))
+                    return _parse_chat_response(bytes(content))
     except (TimeoutError, httpx.TimeoutException):
-        return LocalDecisionResult(error=LocalDecisionError.TIMEOUT)
+        return None, LocalDecisionError.TIMEOUT
     except httpx.TransportError:
-        return LocalDecisionResult(error=LocalDecisionError.TRANSPORT_ERROR)
+        return None, LocalDecisionError.TRANSPORT_ERROR
     except (ValueError, TypeError, RecursionError, httpx.DecodingError):
-        return LocalDecisionResult(error=LocalDecisionError.INVALID_RESPONSE)
+        return None, LocalDecisionError.INVALID_RESPONSE

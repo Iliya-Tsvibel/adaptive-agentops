@@ -1,0 +1,7 @@
+{
+  "profile": "local-synthetic",
+  "unsupported_profile": "gke",
+  "incident_a": "demo-api",
+  "incident_b": "other-api",
+  "health": {"service": "demo-api", "status": "healthy", "reason": "Synthetic Incident A"}
+}

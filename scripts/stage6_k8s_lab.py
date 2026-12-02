@@ -119,7 +119,7 @@ def admission():
     }))
 
 
-def argo(install, repo, revision):
+def argo(install, repo, revision, *, allow_create=True):
     k("apply", "--server-side", "-k", f"https://github.com/argoproj/argo-cd/manifests/crds?ref={ARGO_REV}")
     k("-n", ARGO, "apply", "--server-side", "-f", install)
     for name in ("argocd-server", "argocd-dex-server", "argocd-notifications-controller",
@@ -140,7 +140,7 @@ def argo(install, repo, revision):
           resource("rbac.authorization.k8s.io/v1", "RoleBinding", ACCOUNT, NS,
                    roleRef={"apiGroup": "rbac.authorization.k8s.io", "kind": "Role", "name": ACCOUNT},
                    subjects=[{"kind": "ServiceAccount", "name": ACCOUNT, "namespace": NS}]))
-    reconcile_role(True)
+    reconcile_role(allow_create)
     token = k("-n", NS, "create", "token", ACCOUNT, "--duration=30m").stdout.strip()
     kubeconfig = json.loads(k("config", "view", "--raw", "--minify", "-o", "json").stdout)
     ca_data = kubeconfig["clusters"][0]["cluster"]["certificate-authority-data"]

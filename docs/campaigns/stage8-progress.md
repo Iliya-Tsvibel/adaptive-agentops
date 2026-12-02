@@ -27,8 +27,22 @@ rotation, Gateway runtime enforcement, network isolation, live GCP IAM, full
 temporary-file and kubeconfig cleanup, and reviewer write isolation remain
 unverified. The historical expired-approval setup failure remains unresolved.
 
-**P8.4 / Stage 9.A candidate.** Implementation and local verification are
-authorized. Advisory review and Owner acceptance remain pending. See the
-[product runtime contract](../tasks/stage8/product-runtime.md).
-P8.5 and P8.6 need separate authorization. D1 remains CONDITIONAL and paused.
-ADR-0006 remains PROPOSED. Production and post-restore mutation remain NO-GO.
+**P8.4 OWNER ACCEPTED & CLOSED** for the bounded local read-only Compose
+profile. [PR #63](https://github.com/Iliya-Tsvibel/adaptive-agentops/pull/63)
+merged at `3338ec97204dd4f3c7b4caab1ac5dd9fd0af076b`, tree
+`86c936efb03b789a49136411f0636d94078420b8`. Independent Security GO and
+Correctness GO after repair 1/2. The Builder reported live Compose smoke and
+cleanup. The final reviewer reproduced focused and relevant tests, doctor
+and patch reconstruction. See the [Compose contract](../tasks/stage8/product-runtime.md).
+
+The original PR did not start a CI run. The cause remains unresolved.
+[Manual run](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/46935521320)
+passed on the exact head, but was supplemental. After the Owner reopened
+the PR, the eligible [PR CI job](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/46935982113/job/143657704942)
+passed with 1,982 tests and one warning. Required branch protection remained
+active. The historical approval-window setup error remains unexplained.
+
+**P8.5 / Stage 9.B candidate.** See the
+[Kubernetes lab contract](../tasks/stage8/kubernetes-product-lab.md).
+P8.6 is deferred. D1 remains CONDITIONAL and paused. ADR-0006 remains
+PROPOSED. Production and post-restore mutation remain NO-GO.

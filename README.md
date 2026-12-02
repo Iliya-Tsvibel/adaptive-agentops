@@ -7,10 +7,10 @@ incident evidence, with an audit commit before each permitted read.
 
 ## Phase 1 status and roadmap
 
-Stages 0–7 and P8.1–P8.3 are closed within their accepted scopes.
-Stage 9.A / P8.4 Integrated Product Runtime is the current nonproduction
-candidate. Stage 9.B / P8.5 Automated Kubernetes & GitOps Lab and
-Stage 9.C / P8.6 Portfolio Release await separate Owner approval.
+Stages 0–7 and P8.1–P8.4 are closed within their accepted scopes.
+The bounded P8.4 Compose profile is accepted. Stage 9.B / P8.5 is the
+current [Kubernetes and GitOps lab candidate](docs/tasks/stage8/kubernetes-product-lab.md).
+Stage 9.C / P8.6 Portfolio Release awaits separate Owner approval.
 Phase 2 is deferred. [Stage 8 ledger](docs/campaigns/stage8-progress.md)
 
 ## P8.4 Compose quickstart

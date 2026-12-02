@@ -1,11 +1,12 @@
 """Read-only, synthetic Stage 8 Compose boundary."""
 
 import argparse
-from asyncio import timeout as deadline
+from asyncio import timeout as deadline, to_thread
 from contextlib import asynccontextmanager, closing
 from datetime import UTC, datetime, timedelta
 from hmac import compare_digest
 import json
+import logging
 import os
 from pathlib import Path
 import sqlite3
@@ -24,6 +25,7 @@ from adaptive_agentops.identity import create_local_run_context
 from adaptive_agentops.incident_investigation import (
     EvidenceRequest, Fixture, _observation_reference, _parse_decision, _read, _unique_fields, investigate,
 )
+from adaptive_agentops.kubernetes_runtime import ProjectedIdentity
 from adaptive_agentops.policy import PolicyDecision, evaluate_policy
 from adaptive_agentops.tool_requests import MockGetHealthProposal
 
@@ -175,8 +177,10 @@ def bind_observation(raw, envelope):
     return observation.model_dump()
 
 
-def make_app(role):
-    credentials = {link: (CONFIG / link).read_text("ascii").strip() for link in LINKS[role]}
+def make_app(role, *, native=False):
+    identity = ProjectedIdentity(role, CONFIG) if native else None
+    local_links = (("browser",) if role == "operator" else ()) if native else LINKS[role]
+    credentials = {link: (CONFIG / link).read_text("ascii").strip() for link in local_links}
     if any(len(value) != 64 or any(c not in "0123456789abcdef" for c in value)
            for value in credentials.values()) or len(set(credentials.values())) != len(credentials):
         raise RuntimeError("Invalid demo service configuration")
@@ -203,21 +207,34 @@ def make_app(role):
                 conn.execute(f"SELECT 1 FROM {'audit' if role == 'gateway' else 'protected_reads'} LIMIT 1")
         return {"status": "ready"}
 
+    def outbound(link):
+        return identity.outbound(link) if identity else credentials[link]
+
+    async def require_peer(request, link):
+        if identity is None:
+            authenticate(request, credentials[link])
+            return
+        reason = await to_thread(identity.rejection_reason, request.headers.getlist("authorization"), link)
+        if reason is not None:
+            request_id = str(uuid4())
+            logging.getLogger("uvicorn.error").info("P85 auth denial %s %s", request_id, reason)
+            raise HTTPException(401, "Service authentication failed", headers={"X-Request-ID": request_id})
+
     async def call(peer, link, route, payload=None, timeout=2.0):
         try:
             async with deadline(timeout), httpx.AsyncClient(verify=tls[peer], trust_env=False, timeout=timeout) as client:
                 response = await client.request("POST" if payload is not None else "GET",
                     f"https://{peer}:8080{route}", json=payload,
-                    headers={"Authorization": "Bearer " + credentials[link]})
+                    headers={"Authorization": "Bearer " + outbound(link)})
                 response.raise_for_status()
                 return response.json(object_pairs_hook=_unique_fields)
-        except (httpx.HTTPError, ValueError, RecursionError, TimeoutError):
+        except (httpx.HTTPError, ValueError, OSError, RecursionError, TimeoutError):
             raise UpstreamFailure from None
 
     if role == "reader":
         @app.post("/read/{operation}")
         async def protected_read(operation: str, request: Request):
-            authenticate(request, credentials["gateway-reader"])
+            await require_peer(request, "gateway-reader")
             envelope = await read_envelope(request)
             try:
                 if str(UUID(operation)) != operation:
@@ -241,7 +258,7 @@ def make_app(role):
     if role == "gateway":
         @app.post("/read")
         async def gateway_read(request: Request):
-            authenticate(request, credentials["agent-gateway"])
+            await require_peer(request, "agent-gateway")
             envelope = await read_envelope(request)
             principal = "incident-investigator-v1"
             operation = str(uuid4())
@@ -268,14 +285,14 @@ def make_app(role):
             return result
 
         @app.get("/audit")
-        def audit_records(request: Request):
-            authenticate(request, credentials["operator-gateway"])
+        async def audit_records(request: Request):
+            await require_peer(request, "operator-gateway")
             return report()
 
     if role == "agent":
         @app.post("/investigate")
         async def investigation(request: Request):
-            authenticate(request, credentials["operator-agent"])
+            await require_peer(request, "operator-agent")
             selected = await body(request)
             if type(selected) is not str or selected not in INCIDENTS:
                 raise HTTPException(400, "Select a predefined incident")
@@ -297,17 +314,17 @@ def make_app(role):
 
         @app.post("/forbidden")
         async def forbidden(request: Request):
-            authenticate(request, credentials["operator-agent"])
+            await require_peer(request, "operator-agent")
             # Preserve the Gateway's actual denial instead of synthesizing it at the UI.
             try:
                 async with deadline(2), httpx.AsyncClient(
                     verify=tls["gateway"], trust_env=False, timeout=2.0,
                 ) as client:
                     outcome = await client.post("https://gateway:8080/read",
-                        headers={"Authorization": "Bearer " + credentials["agent-gateway"]},
+                        headers={"Authorization": "Bearer " + outbound("agent-gateway")},
                         json={"incident": "stalled", "incident_id": str(uuid4()),
                               "tool": GET_HEALTH, "resource": "other-api"})
-            except (httpx.HTTPError, TimeoutError):
+            except (httpx.HTTPError, OSError, TimeoutError):
                 return {"status": "FAILED"}
             return {"status": {403: "DENIED", 401: "UNAUTHENTICATED"}.get(outcome.status_code, "FAILED")}
 
@@ -429,12 +446,14 @@ document.getElementById('passport').onclick = () => show('passport');
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("role", choices=(*LINKS, "health"))
-    role = parser.parse_args().role
+    parser.add_argument("--kubernetes", action="store_true")
+    args = parser.parse_args()
+    role = args.role
     if role == "health":
         from urllib.request import Request as URLRequest, urlopen
         server = (CONFIG / "role").read_text().strip()
         local = server == "operator"
-        endpoint = "http://127.0.0.1:8080" if local else f"https://{server}:8080"
+        endpoint = "http://127.0.0.1:8080" if local else ("https://127.0.0.1:8080" if args.kubernetes else f"https://{server}:8080")
         port = os.environ.get("P84_PORT", "8048")
         context = None if local else ssl.create_default_context(cafile=str(CONFIG / "server.crt"))
         with urlopen(URLRequest(endpoint + "/ready", headers={"Host": f"127.0.0.1:{port}"}),
@@ -442,7 +461,7 @@ def main():
             return
     tls = {} if role == "operator" else {"ssl_certfile": str(CONFIG / "server.crt"),
                                          "ssl_keyfile": str(CONFIG / "server.key")}
-    uvicorn.run(make_app(role), host="0.0.0.0", port=8080, access_log=False,
+    uvicorn.run(make_app(role, native=args.kubernetes), host="0.0.0.0", port=8080, access_log=False,
                 timeout_keep_alive=3, timeout_graceful_shutdown=5, limit_concurrency=32, **tls)
 
 

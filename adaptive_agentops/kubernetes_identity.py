@@ -7,7 +7,8 @@ _AUDIENCE = {"agent": "gateway", "gateway": "reader"}
 
 
 def authenticate(
-    token: str | None, peer: str, review: Callable[[dict], object]
+    token: str | None, peer: str, review: Callable[[dict], object], *,
+    namespace: str = _PROFILE_NAMESPACE, audience: str | None = None,
 ) -> str | None:
     """Return the exact allowed KSA subject after a trusted API server review.
 
@@ -15,10 +16,18 @@ def authenticate(
     The review transport must authenticate the API server and keep request
     bodies out of logs. Resource policy runs separately after authentication.
     """
-    if not isinstance(token, str) or not token.strip() or peer not in _AUDIENCE:
+    if not isinstance(token, str) or not token.strip():
         return None
-    audience = _AUDIENCE[peer]
-    subject = f"system:serviceaccount:{_PROFILE_NAMESPACE}:{peer}"
+    if audience is None:
+        audience = _AUDIENCE.get(peer)
+    if not audience:
+        return None
+    subject = f"system:serviceaccount:{namespace}:{peer}"
+    return subject if review_subject(token, audience, review) == subject else None
+
+
+def review_subject(token: str, audience: str, review: Callable[[dict], object]) -> str | None:
+    """Return the authenticated subject for an exact audience from a trusted review."""
     try:
         response = review({
             "apiVersion": "authentication.k8s.io/v1",
@@ -38,4 +47,14 @@ def authenticate(
     user = status.get("user")
     if status.get("audiences") != [audience] or not isinstance(user, dict):
         return None
-    return subject if user.get("username") == subject else None
+    username = user.get("username")
+    return username if isinstance(username, str) and username else None
+
+
+PRODUCT_NAMESPACE = "p85-lab"
+PRODUCT_LINKS = {
+    "operator-agent": ("operator", "agent"),
+    "operator-gateway": ("operator", "gateway"),
+    "agent-gateway": ("agent", "gateway"),
+    "gateway-reader": ("gateway", "reader"),
+}

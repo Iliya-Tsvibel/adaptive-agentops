@@ -47,6 +47,11 @@ publisher only after explicit authorization, preserving exact-tree review,
 effective branch protection, mandatory CI, and protected merge gates.
 
 Continue ordinary authorized work through candidate freeze and advisory review.
+Diagnose blockers using current official documentation and exact remote
+metadata before requesting Owner action. Reuse eligible checks and avoid
+redundant CI runs. Record metadata-only recovery with base, tree and patch
+correspondence. Carry nonblocking debt forward. Preserve mandatory CI,
+exact-tree independent review and separate Owner acceptance.
 Stop the affected path at an authorization, security, infrastructure or
 exhausted-repair gate. Campaign authority cannot expand privileges, authorize
 production, resume mutation after untrusted restoration, or retry an

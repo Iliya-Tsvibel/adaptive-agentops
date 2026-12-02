@@ -1,9 +1,49 @@
 # Adaptive AgentOps
 
-Adaptive AgentOps is a Secure AI Agent Control Plane project.
-Its flagship direction is controlled agent tool execution: proposals pass through deterministic policy, scoped approval where required, and audited execution.
+Adaptive AgentOps is a Secure AI DevSecOps Action Control Plane. It gives
+operators evidence of which agent operations were authenticated, authorized
+and executed. Deterministic policy mediates the Agent’s access to synthetic
+incident evidence, with an audit commit before each permitted read.
 
-## Current status
+## Phase 1 status and roadmap
+
+Stages 0–7 and P8.1–P8.3 are closed within their accepted scopes.
+Stage 9.A / P8.4 Integrated Product Runtime is the current nonproduction
+candidate. Stage 9.B / P8.5 Automated Kubernetes & GitOps Lab and
+Stage 9.C / P8.6 Portfolio Release await separate Owner approval.
+Phase 2 is deferred. [Stage 8 ledger](docs/campaigns/stage8-progress.md)
+
+## P8.4 Compose quickstart
+
+Use a local Linux-container Docker Engine 28+ with Compose v2, Bash,
+OpenSSL and Python 3 for the acceptance harness. The first build fetches
+a digest-pinned Python image and hash-pinned public wheels. No cloud account,
+model/API key or existing database is required.
+
+```bash
+bash scripts/p84_demo.sh up
+```
+
+Open the printed loopback URL. Paste the operator session key from the
+printed file path. Select a synthetic incident and run an investigation,
+try the forbidden read, inspect audit, and export the JSON Safety Passport.
+Run the printed cleanup command when finished. The launcher uses port
+8048 by default. Set `P84_PORT` before startup if 8048 is occupied.
+
+```text
+Host browser → Operator → Incident Investigator Agent → Gateway → Reader
+                                                        │         │
+                                                    SQLite audit  Synthetic evidence
+```
+
+Internal calls use pinned TLS and separate link credentials. The Agent
+uses the existing Stage 7 deterministic investigator. Only the Operator
+publishes a loopback port. Audit is ephemeral and the simulated restart
+proposal is display-only. This is a single-host demo with a trusted Docker
+daemon and administrator. [P8.4 runtime contract](docs/tasks/stage8/product-runtime.md) ·
+[Security profiles](SECURITY.md)
+
+## Historical accepted profiles and examples
 
 **Stage 4 accepted for the documented local scope. Production NO-GO.** Stage 4 hardened one separate local Linux profile using dedicated OS UIDs, mutual UDS/`SO_PEERCRED`, server-held scoped grants, authenticated operator roles, a protected Controller database, single-use dispatch authorization and Target-side SQLite replay/effect records. Stage 4 executable acceptance SHA: `34c38d9087b5c34b97fa3d4b68cafc3dc8219e0a`; cumulative [native evidence 32/32](docs/stage4-acceptance.md), [owner sign-off](https://github.com/Iliya-Tsvibel/adaptive-agentops/pull/24#issuecomment-7188763211). The effect was **SQLite-only simulated**; this is not production or real external exactly-once execution.
 
@@ -25,14 +65,14 @@ tested Docker hybrid and the Kubernetes and Argo CD integration lab.
 The [earlier narrowed assessment](docs/stage6-technical-assessment.md)
 remains available as campaign history. Production remains NO-GO.
 
-The remaining Stage 2/3 sections below describe the historical **legacy/demo profile**, not the hardened local security guarantee. Study the engineering choices in [Interview Lab — Stages 0–4](docs/interview/README.md), and consult [ADR-0001](docs/decisions/ADR-0001-stage4-identity-boundaries.md) for accepted Stage 4 decisions.
+The remaining Stage 2/3 sections below describe the historical **legacy/demo profile**, not the hardened local security guarantee. Study the engineering choices in [Interview Lab — Stages 0–5](docs/interview/README.md), and consult [ADR-0001](docs/decisions/ADR-0001-stage4-identity-boundaries.md) for accepted Stage 4 decisions.
 
 ## Legacy Stage 2 architecture and workflow
 
 Stage 2 implements a local security MVP in Python and FastAPI, without an LLM or agent runtime.
 It supports a read-only mock health check and an approval-gated simulated restart of `demo-api`.
 
-## Implemented architecture
+## Legacy component responsibilities
 
 | Component | Responsibility |
 | --- | --- |
@@ -62,7 +102,7 @@ The read-only Gateway commits `POLICY_DECISION` before GET; failure to confirm t
 It commits a separate `RESULT` afterward.
 A subsequent `RESULT` audit failure leaves result durability unconfirmed but does not erase the already committed `ALLOW` decision or undo the HTTP attempt.
 
-## Local setup and tests
+## Legacy Python setup and regression tests
 
 Use Python 3.12 or newer, from the repository root:
 

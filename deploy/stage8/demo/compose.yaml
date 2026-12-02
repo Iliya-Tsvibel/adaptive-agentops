@@ -1,0 +1,66 @@
+x-service: &service
+  image: "${P84_PROJECT:?required}-runtime"
+  user: "60101:60101"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  pids_limit: 64
+  init: true
+  stop_grace_period: 8s
+  logging:
+    driver: local
+    options: {max-size: "1m", max-file: "2"}
+  healthcheck:
+    test: [CMD, python, -m, adaptive_agentops.compose_demo, health]
+    interval: 2s
+    timeout: 2s
+    retries: 20
+services:
+  operator:
+    <<: *service
+    build:
+      context: ../../..
+      dockerfile: deploy/stage8/demo/Dockerfile
+    pull_policy: never
+    command: [operator]
+    environment:
+      P84_PORT: "${P84_PORT:-8048}"
+    ports: ["127.0.0.1:${P84_PORT:-8048}:8080"]
+    depends_on:
+      agent: {condition: service_healthy}
+      gateway: {condition: service_healthy}
+    volumes:
+      - "${P84_STATE}/operator:/run/demo:ro"
+    networks: [front, mesh]
+  agent:
+    <<: *service
+    pull_policy: never
+    command: [agent]
+    depends_on:
+      gateway: {condition: service_healthy}
+    volumes:
+      - "${P84_STATE}/agent:/run/demo:ro"
+    networks: [mesh]
+  gateway:
+    <<: *service
+    pull_policy: never
+    command: [gateway]
+    depends_on:
+      reader: {condition: service_healthy}
+    volumes:
+      - "${P84_STATE}/gateway:/run/demo:ro"
+    tmpfs: ["/state:uid=60101,gid=60101,mode=0700,size=16m"]
+    networks: [mesh]
+  reader:
+    <<: *service
+    pull_policy: never
+    command: [reader]
+    volumes:
+      - "${P84_STATE}/reader:/run/demo:ro"
+      - "./evidence.json:/evidence/fixture.json:ro"
+    tmpfs: ["/state:uid=60101,gid=60101,mode=0700,size=16m"]
+    networks: [mesh]
+networks:
+  front: {}
+  mesh:
+    internal: true

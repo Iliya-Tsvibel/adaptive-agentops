@@ -5,6 +5,28 @@ nonproduction. Native Linux is the security-acceptance environment. WSL2,
 same-UID tests, and mocked CI supply development evidence.
 [Stage 4 architecture](docs/architecture/stage4-local.md)
 
+## Deployment profiles
+
+| Profile | Scope |
+| --- | --- |
+| Legacy Stage 2/3 | Typed proposals, policy and SQLite approval for simulated loopback effects |
+| Native Stage 4 | Dedicated OS principals and protected local approval/dispatch under the accepted ADR |
+| Stage 6 | Historical disposable Docker/Kubernetes/Argo lab and separate native inspection |
+| Stage 7 | Source-attributed synthetic incident investigation with bounded native and offline evidence |
+| P8.3 | Builder-observed TokenRequest and TokenReview on the original candidate; repaired verifier evaluated offline |
+| P8.4 | Candidate single-host Compose boundary for read-only synthetic evidence |
+
+The P8.4 contract at `docs/tasks/stage8/product-runtime.md` defines the new
+profile. It treats the Agent as potentially compromised and trusts the
+operator host, Docker daemon, Operator, Gateway, and Reader. Root, Docker
+administrators, compromised trusted services, and a hostile local browser
+are outside its threat model. Pinned TLS and pair-specific service credentials
+protect internal routes, including when the Agent can reach Reader on the
+mesh. Host and Origin checks complement a separate browser session key.
+Only Gateway holds both read authority and the pre-execution audit boundary.
+The profile offers no mutation endpoint. Historical security evidence applies
+to its original environment.
+
 ## Threat assumptions
 
 Treat an unprivileged agent as potentially compromised. Model output, proposal

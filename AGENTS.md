@@ -1,16 +1,16 @@
 # Adaptive AgentOps engineering instructions
 
-Stage 3 is LOCAL MVP ACCEPTED. **Stage 4 (ADR-0001 D01–D10) is formally ACCEPTED for the local, nonproduction scope** following the [owner sign-off](https://github.com/Iliya-Tsvibel/adaptive-agentops/pull/24#issuecomment-7188763211). Stage 5 is formally ACCEPTED for the synthetic offline, nonproduction scope. Its campaign is closed, and unused native authorization does not transfer automatically to future work. See `docs/campaigns/stage5-progress.md` for the owner decision. Production remains NO-GO. See the [Stage 4 progress ledger](docs/campaigns/stage4-progress.md).
+Stages 0–7 are closed within their accepted scopes. See the historical [Stage 4 progress ledger](docs/campaigns/stage4-progress.md). P8.1–P8.3 are Owner accepted
+and closed within the scopes in `docs/campaigns/stage8-progress.md`.
 
-**Stage 6.E is formally ACCEPTED and CLOSED** for the documented native Linux,
-local, nonproduction scope. The native campaign closed at 2/8 runs. All six
-unused authorizations expired and confer no transferable execution authority.
-See the owner decision in `docs/campaigns/stage6e-progress.md`.
-**Stage 6 is formally ACCEPTED and CLOSED** for the documented Docker,
-Kubernetes, Argo CD and GitOps disposable, single-node, nonproduction lab.
-The campaign closed at 6/8 privileged runs. Both unused authorizations
-expired. Production remains NO-GO. See
-`docs/campaigns/stage6-k8s-gitops-progress.md`.
+Phase 1 is product-first. Stage 9.A is P8.4 Integrated Product Runtime,
+Stage 9.B is P8.5 Automated Kubernetes & GitOps Lab, and Stage 9.C is P8.6
+Portfolio Release. P8.4 is the active candidate. P8.5 and P8.6 each require
+a separate Owner GO after predecessor acceptance. Phase 2 is deferred.
+
+DevLoop D1 is conditional and paused. The current workflow is supervised
+Builder, independent advisory review, and trusted Owner publication.
+Production and post-restore mutation remain NO-GO.
 
 ## Source of truth
 
@@ -30,9 +30,11 @@ expired. Production remains NO-GO. See
 
 ## Campaign Coordinator, Builder and independent reviewers
 
-One Campaign Coordinator owns the full approved lifecycle through verification
-and publication gates. The Coordinator launches required independent reviews
-in separate enforced read-only contexts without routine owner approvals.
+The Builder coordinates work through candidate freeze and seeks independent
+advisory Security and Correctness review of the exact candidate. Reviewer
+write isolation and credential-free Builder isolation are unverified. The
+trusted Owner publication context handles publication, mandatory CI, protected
+merge and exact merged-tree verification after separate authorization.
 
 The Builder confirms the approved task, exact base, and file scope, creates an
 isolated worktree, and makes minimal changes. Run relevant deterministic

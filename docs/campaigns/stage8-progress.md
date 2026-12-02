@@ -4,4 +4,13 @@
 
 One agent read demo-api health; the same agent's other-resource request produced a denial and zero additional adapter calls. Incident-level isolation within a resource, a shared per-request correlation ID, durable audit recovery, production deployment and live cloud IAM were not demonstrated. Unsupported profile rejection was in the harness. Production and post-restore mutation remain NO-GO. D1 unattended publication is unaccepted. ADR-0006 remains PROPOSED.
 
-**P8.2 offline candidate, independent review pending.** See [identity contract](../tasks/stage8/identity.md). No authority to publish or advance deployment accompanies this candidate.
+
+**P8.2 OWNER ACCEPTED & CLOSED for the synthetic identity and authorization proof.**
+PR #61 merged at 7fce598f02d8e338e35d84aa2f79dc314ce01519 with verified tree
+b0b9e0c1c9f1df5fd1e3c968549f5e3273cd26cd. CI run 46724434960, job
+142918364647: 1,933 passed, one warning. Independent advisory Security and
+Correctness GO after cycle 1. Reviewer write isolation remains unverified.
+Live GCP IAM, Kubernetes enforcement, Argo synchronization and provider validation
+remain unverified. D1 is conditional. ADR-0006 remains proposed.
+
+**P8.3 repaired candidate awaiting independent re-review.** Original candidate native lab evidence and repaired candidate offline tests are recorded separately. See [native verification contract](../tasks/stage8/native-identity.md).

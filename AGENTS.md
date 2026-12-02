@@ -1,16 +1,22 @@
 # Adaptive AgentOps engineering instructions
 
-Stages 0–7 are closed within their accepted scopes. See the historical [Stage 4 progress ledger](docs/campaigns/stage4-progress.md). P8.1–P8.3 are Owner accepted
+Stages 0–7 are closed within their accepted scopes. See the historical [Stage 4 progress ledger](docs/campaigns/stage4-progress.md). P8.1–P8.4 are Owner accepted
 and closed within the scopes in `docs/campaigns/stage8-progress.md`.
 
 Phase 1 is product-first. Stage 9.A is P8.4 Integrated Product Runtime,
 Stage 9.B is P8.5 Automated Kubernetes & GitOps Lab, and Stage 9.C is P8.6
-Portfolio Release. P8.4 is the active candidate. P8.5 and P8.6 each require
-a separate Owner GO after predecessor acceptance. Phase 2 is deferred.
+Portfolio Release. P8.5 is the active candidate. P8.6 requires
+a separate Owner GO after P8.5 acceptance. Phase 2 is deferred.
 
 DevLoop D1 is conditional and paused. The current workflow is supervised
 Builder, independent advisory review, and trusted Owner publication.
 Production and post-restore mutation remain NO-GO.
+
+Resolve routine blockers within existing authority using official
+documentation, implementation and prior evidence. Verify exact remote
+state before retriggering CI and prefer tree-preserving recovery. Preserve
+mandatory CI, exact-tree Security and Correctness review, and Owner gates.
+Record nonblocking work in the next package backlog.
 
 ## Source of truth
 

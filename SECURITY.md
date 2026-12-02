@@ -14,7 +14,8 @@ same-UID tests, and mocked CI supply development evidence.
 | Stage 6 | Historical disposable Docker/Kubernetes/Argo lab and separate native inspection |
 | Stage 7 | Source-attributed synthetic incident investigation with bounded native and offline evidence |
 | P8.3 | Builder-observed TokenRequest and TokenReview on the original candidate; repaired verifier evaluated offline |
-| P8.4 | Candidate single-host Compose boundary for read-only synthetic evidence |
+| P8.4 | Owner-accepted single-host Compose boundary for read-only synthetic evidence |
+| P8.5 | Candidate disposable kind boundary with projected tokens, native TokenReview and scoped Argo |
 
 The P8.4 contract at `docs/tasks/stage8/product-runtime.md` defines the new
 profile. It treats the Agent as potentially compromised and trusts the
@@ -26,6 +27,14 @@ mesh. Host and Origin checks complement a separate browser session key.
 Only Gateway holds both read authority and the pre-execution audit boundary.
 The profile offers no mutation endpoint. Historical security evidence applies
 to its original environment.
+
+The P8.5 contract at `docs/tasks/stage8/kubernetes-product-lab.md` scopes
+Kubernetes trust to the disposable cluster and its administrators. Receiving
+services verify the API server CA and use projected credentials authorized
+only to create TokenReviews. Fixed route audiences and namespace-qualified
+subjects constrain caller identity. The cluster mesh permits direct
+connections. Evidence of authenticated denials does not establish network
+isolation or authorize production.
 
 ## Threat assumptions
 

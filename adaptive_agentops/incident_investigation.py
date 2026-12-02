@@ -92,8 +92,12 @@ def _read(raw, fixture_name, fixture, incident_id, acquired_at):
         "captured_at": captured.isoformat() if value is not None else None,
         "status": status, "value": value if status == "VERIFIED_FIXTURE" else None,
     }
+    return {**record, "reference": _observation_reference(record)}
+
+
+def _observation_reference(record):
     canonical = json.dumps(record, sort_keys=True, separators=(",", ":"))
-    return {**record, "reference": sha256(canonical.encode()).hexdigest()}
+    return sha256(canonical.encode()).hexdigest()
 
 
 async def _request_local_route(health):
@@ -106,10 +110,16 @@ async def _request_local_route(health):
     )
 
 
-async def investigate(fixture_name, *, route=None, local_model=False):
+async def investigate(fixture_name, *, route=None, local_model=False, read_evidence=None):
     fixture = FIXTURES[fixture_name]
     incident_id = str(uuid4())
-    health = _read(_request("mock.get_health"), fixture_name, fixture, incident_id, datetime.now(UTC))
+    async def observe(tool):
+        raw = _request(tool)
+        if read_evidence is not None:
+            return await read_evidence(raw, fixture_name, incident_id)
+        return _read(raw, fixture_name, fixture, incident_id, datetime.now(UTC))
+
+    health = await observe("mock.get_health")
     observations = [health]
     denials = []
     model_status = "DISABLED"
@@ -151,7 +161,7 @@ async def investigate(fixture_name, *, route=None, local_model=False):
     inference = None
     gaps = []
     if need_logs:
-        observations.append(_read(_request("mock.get_logs"), fixture_name, fixture, incident_id, datetime.now(UTC)))
+        observations.append(await observe("mock.get_logs"))
     gaps.extend({"source": item["source"], "reason": item["status"]} for item in observations
                 if item["status"] != "VERIFIED_FIXTURE")
     log = observations[1]["value"] if need_logs else None

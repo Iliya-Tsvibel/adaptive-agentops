@@ -1,0 +1,4 @@
+**
+!.github/ci-requirements.txt
+!adaptive_agentops/
+!adaptive_agentops/**

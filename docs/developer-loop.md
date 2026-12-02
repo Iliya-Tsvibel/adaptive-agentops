@@ -1,4 +1,4 @@
-# Autonomous DevLoop v0.2
+# Supervised engineering and publication
 
 The [repository instructions](../AGENTS.md), [security rules](../SECURITY.md),
 and [approved architecture](architecture/stage4-local.md) define the
@@ -37,25 +37,25 @@ A blocked result requires investigation before relying on the affected gate.
 
 ## Build, review, validate, and hand off
 
-One Campaign Coordinator owns the approved lifecycle. Launch required
-independent reviewers automatically in separate, enforced read-only contexts,
-with approval escalation disabled and no publication or privileged execution
-authority. Use separate Security and Correctness reviewers when the campaign
-requires both. Security-sensitive changes need independent review before
-commit or push. Missing or inconclusive required review blocks publication.
-Run affected reviews again after material changes, within the two-round
-budget shared by review and CI. Record actual failures and repairs.
+D1 unattended automation is conditional and paused until Phase 1 completes.
+The supervised Builder prepares and verifies an isolated candidate. The
+independent advisory Reviewer inspects the exact tree and returns Security
+and Correctness verdicts. Reviewer write isolation and credential-free
+Builder isolation are unverified. Missing independent review blocks
+publication. The trusted Owner publication context runs the established
+publisher only after explicit authorization, preserving exact-tree review,
+effective branch protection, mandatory CI, and protected merge gates.
 
-Continue ordinary authorized work through review, CI and verification.
+Continue ordinary authorized work through candidate freeze and advisory review.
 Stop the affected path at an authorization, security, infrastructure or
 exhausted-repair gate. Campaign authority cannot expand privileges, authorize
 production, resume mutation after untrusted restoration, or retry an
 uncertain dispatch.
 
 1. **Builder:** Create one isolated worktree at the verified base. Implement only the allowlisted changes. Run focused and full unprivileged regressions as applicable. Include actual commands and results.
-2. **Independent Reviewer:** Inspect the exact diff against the approved base, contract, security assumptions, and test evidence. Return severity, file and line, impact, remediation, and a GO or NO-GO verdict. The Reviewer stays read-only.
+2. **Independent Reviewer:** Inspect the exact diff against the approved base, contract, security assumptions, and test evidence. Return severity, file and line, impact, remediation, and a GO or NO-GO verdict. The advisory Reviewer is instructed to stay read-only.
 3. **Repair and local CI:** Use at most two repair cycles total across review and CI. Keep repairs within scope, repeat affected checks, and ask the same independent Reviewer to assess material changes. Never reuse an earlier verdict for a materially different diff.
-4. **Publication and GitHub CI:** When the task authorizes publication, commit and push only the reviewed files and open one PR. Its standard CI starts on the PR event. Check that the PR base and head, published patch, and commit tree match the reviewed base and diff. Verify completed GitHub CI and job evidence for that exact published revision. Post the attributed review and evidence only within the granted publication authority.
+4. **Publication and GitHub CI:** When the Owner separately authorizes publication, the trusted Owner publisher commits and pushes only the reviewed files and opens one PR. Its standard CI starts on the PR event. Check that the PR base and head, published patch, and commit tree match the reviewed base and diff. Verify completed GitHub CI and job evidence for that exact published revision. Post the attributed review and evidence only within the granted publication authority.
 5. **Merge gate:** Require verified scope, matching reviewed and tested trees, passing CI, independent review PASS, and resolution of blocking findings. Squash merge when the task's owner-granted merge authority and all applicable gates allow it. Disclose residual risks in the evidence record.
 6. **Native evidence:** When required, apply the active task's authorized native dispatch gates, including exact merged SHA, verified owner identity, approved runner and workflow, spending policy and the dispatch budget. Require the actual job and marker evidence and independent verification before progression.
 

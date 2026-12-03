@@ -1,8 +1,10 @@
 # P8.5 disposable Kubernetes and GitOps lab
 
-Stage 9.B ports the Owner-accepted P8.4 read-only product to kind. P8.6
-release and Phase 2 remain deferred. This is a candidate lab profile. Keep
-mandatory Python CI and the independently reviewed publication gate.
+Stage 9.B ports the Owner-accepted P8.4 read-only product to kind. P8.5 is
+Owner accepted for its bounded disposable profile. PR #64, mandatory CI,
+the verified merge tree, and the one authorized GitHub native run are
+recorded in the [Stage 8 ledger](../../campaigns/stage8-progress.md).
+P8.6 prepares release readiness. Phase 2 remains deferred.
 
 ## Runtime and trust
 

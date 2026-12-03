@@ -7,15 +7,24 @@ incident evidence, with an audit commit before each permitted read.
 
 ## Phase 1 status and roadmap
 
-Stages 0–7 and P8.1–P8.4 are closed within their accepted scopes.
-The bounded P8.4 Compose profile is accepted. Stage 9.B / P8.5 is the
-current [Kubernetes and GitOps lab candidate](docs/tasks/stage8/kubernetes-product-lab.md).
-Stage 9.C / P8.6 Portfolio Release awaits separate Owner approval.
-Phase 2 is deferred. [Stage 8 ledger](docs/campaigns/stage8-progress.md)
+Stages 0–7 and P8.1–P8.5 are closed within their accepted scopes. Stage 9.C
+/ P8.6 prepares the `0.2.0rc1` portfolio release candidate. Formal acceptance,
+distribution rights and release authorization remain pending. Phase 2 and
+D1 remain deferred. [Stage 8 ledger](docs/campaigns/stage8-progress.md) ·
+[Release checklist](docs/portfolio/release-readiness.md)
+
+| Supported demonstration profile | What to use it for | Evidence |
+| --- | --- | --- |
+| P8.4 local Compose | Interactive synthetic investigation, denial, audit and Passport | [Compose contract](docs/tasks/stage8/product-runtime.md) |
+| P8.5 disposable kind and Argo CD | Projected workload identity, native TokenReview, scoped GitOps and admission | [Kubernetes lab contract](docs/tasks/stage8/kubernetes-product-lab.md) |
+| Historical Stage 2–7 profiles | Reproduce individual foundations within their own accepted boundaries | [Interview Lab](docs/interview/README.md) |
+
+[Architecture and trade-offs](docs/architecture/product-mvp.md) ·
+[Customer questions](docs/portfolio/customer-objections.md)
 
 ## P8.4 Compose quickstart
 
-Use a local Linux-container Docker Engine 28+ with Compose v2, Bash,
+From an authorized checkout, use a local Linux-container Docker Engine 28+ with Compose v2, Bash,
 OpenSSL and Python 3 for the acceptance harness. The first build fetches
 a digest-pinned Python image and hash-pinned public wheels. No cloud account,
 model/API key or existing database is required.
@@ -27,6 +36,12 @@ bash scripts/p84_demo.sh up
 Open the printed loopback URL. Paste the operator session key from the
 printed file path. Select a synthetic incident and run an investigation,
 try the forbidden read, inspect audit, and export the JSON Safety Passport.
+A stalled investigation returns health and log sources and a display-only
+restart proposal. The forbidden read adds a denial without a protected
+execution. The audit and Passport distinguish principal, policy and
+execution. The Kubernetes profile runs separately; the quickstart needs
+no cluster.
+
 Run the printed cleanup command when finished. The launcher uses port
 8048 by default. Set `P84_PORT` before startup if 8048 is occupied.
 
@@ -65,7 +80,7 @@ tested Docker hybrid and the Kubernetes and Argo CD integration lab.
 The [earlier narrowed assessment](docs/stage6-technical-assessment.md)
 remains available as campaign history. Production remains NO-GO.
 
-The remaining Stage 2/3 sections below describe the historical **legacy/demo profile**, not the hardened local security guarantee. Study the engineering choices in [Interview Lab — Stages 0–5](docs/interview/README.md), and consult [ADR-0001](docs/decisions/ADR-0001-stage4-identity-boundaries.md) for accepted Stage 4 decisions.
+The remaining Stage 2/3 sections below describe the historical **legacy/demo profile**, not the hardened local security guarantee. Study the engineering choices in [Interview Lab — Stages 0–9](docs/interview/README.md), and consult [ADR-0001](docs/decisions/ADR-0001-stage4-identity-boundaries.md) for accepted Stage 4 decisions.
 
 ## Legacy Stage 2 architecture and workflow
 

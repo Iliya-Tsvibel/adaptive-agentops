@@ -15,7 +15,7 @@ same-UID tests, and mocked CI supply development evidence.
 | Stage 7 | Source-attributed synthetic incident investigation with bounded native and offline evidence |
 | P8.3 | Builder-observed TokenRequest and TokenReview on the original candidate; repaired verifier evaluated offline |
 | P8.4 | Owner-accepted single-host Compose boundary for read-only synthetic evidence |
-| P8.5 | Candidate disposable kind boundary with projected tokens, native TokenReview and scoped Argo |
+| P8.5 | Owner-accepted disposable kind boundary with projected tokens, native TokenReview and scoped Argo |
 
 The P8.4 contract at `docs/tasks/stage8/product-runtime.md` defines the new
 profile. It treats the Agent as potentially compromised and trusts the
@@ -68,6 +68,15 @@ atomically with reservation. Permit at most one controller-mediated
 mutation attempt per action. An uncertain outcome cannot restore retry
 rights. Proposal admission, verdict delivery, and execution are separate
 events. [Stage 2 boundaries](docs/stage2-security.md) · [Stage 4.2 contract](docs/tasks/stage4/4.2-scoped-delegation-contract.md)
+
+## Phase 1 release limits
+
+The Compose and Kubernetes contracts scope their own synthetic evidence.
+Network isolation with an enforcing CNI, issued token lifetime, live expiry
+and rotation, durable audit recovery, trusted restoration, reviewer write
+isolation, and credential-free Builder isolation remain unverified.
+The release candidate preserves the runtime profiles and their trust roots.
+Public distribution requires a separate Owner decision and authorization.
 
 ## Guardrails and escalation
 

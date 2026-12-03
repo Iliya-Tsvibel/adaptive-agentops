@@ -37,7 +37,7 @@ A blocked result requires investigation before relying on the affected gate.
 
 ## Build, review, validate, and hand off
 
-D1 unattended automation is conditional and paused until Phase 1 completes.
+D1 unattended automation is conditional and paused pending separate authorization.
 The supervised Builder prepares and verifies an isolated candidate. The
 independent advisory Reviewer inspects the exact tree and returns Security
 and Correctness verdicts. Reviewer write isolation and credential-free
@@ -121,7 +121,14 @@ From a Git checkout with an existing Python 3.12 test environment, run:
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q --tb=short
 ```
 
-Keep loopback port 8001 free for local runs. For a CI failure, open the job
+Keep loopback port 8001 free for local runs. For a missing required check, inspect public provider status and the incident
+timeline first. Then inspect the PR head and synthetic merge check suites,
+workflow settings, event type, pending approval and app identity. Preserve
+timestamps and reuse an eligible run if one appears. A manual dispatch
+does not satisfy the mandatory PR check. The P8.5 delayed runs followed a
+reported [Actions and Webhooks incident](https://stspg.io/1vhl5mtky7g3).
+The incident is the strongest explanation; per-event causation was not
+established. For a CI failure, open the job
 summary and the first failed step. To rerun a failed test, append its pytest
 node ID to the command above. CI keeps diagnostics in the job log and uploads
 no artifacts.

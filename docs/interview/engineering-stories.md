@@ -1,6 +1,6 @@
 # Cross-Stage Interview Stories — Problem → Architecture → Evidence
 
-**Scope:** Reusable STAR-style stories from local project work across Stages 0–4. The user acted as project owner / architecture and acceptance decision maker, using Codex for much implementation. Avoid overstating hands-on code ownership or production readiness.
+**Scope:** Reusable STAR-style stories from local project work across Stages 0–9. The user acted as project owner / architecture and acceptance decision maker, using Codex for much implementation. Avoid overstating hands-on code ownership or production readiness.
 
 ## Story A — Securing an LLM tool call
 
@@ -91,3 +91,31 @@
 For each story: (a) draw the data and trust-boundary flow, (b) open one accepted source module and one failure-path test, (c) explain the reason for the design in 60 seconds, (d) demonstrate one negative test, (e) state the residual risk unprompted.
 
 The comprehensive Stages 0–9 combined interview cheat sheet is deferred until the post-Stage-9 Work review.
+
+## P8.4 · HTTP success concealed malformed evidence
+
+An authenticated Reader returned HTTP 200 with an empty object. Gateway
+recorded success and Stage 7 failed on missing fields. The repair validates
+structure, incident/source bindings and the content reference before
+success or consumption. A disposable TLS Reader reproduced the fault.
+The final run showed policy ALLOW, execution FAILED, explicit abstention
+and no successful Passport result for the invalid operation.
+[P8.4 evidence](../campaigns/stage8-progress.md)
+
+## P8.5 · Optimized checks and ambiguous denial
+
+Python optimization removed acceptance assertions and even some probe
+calls. Explicit checks now fail regardless of optimization. The original
+wrong-subject probe observed 401 alone. The repair verifies successful
+TokenReview of the same token for the exact audience, correlates the
+generic denial with the internal subject-mismatch reason, and shows
+unchanged Reader operation count.
+[P8.5 native evidence](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/46949796783/job/143707574038)
+
+## P8.5 · Required PR CI delayed
+
+Both heads eventually received Actions runs while GitHub recovered from
+reported Actions and Webhooks degradation. The exact event-level cause
+is unverified. The Owner publisher used the eligible PR check before
+squash. [Provider incident](https://stspg.io/1vhl5mtky7g3) ·
+[Required PR job](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/46948807370/job/143704237984)

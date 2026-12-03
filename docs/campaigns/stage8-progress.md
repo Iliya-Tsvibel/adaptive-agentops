@@ -62,10 +62,26 @@ eventually appeared. GitHub's documented Actions and Webhooks degradation
 is the strongest supported explanation, without a per-event trace proving
 causation. No separate Python dispatch supplied the mandatory gate.
 
-**P8.6 / Stage 9.C release candidate.** The portfolio and interview
-objectives of the historical Stage 9 plan are consolidated here rather than
-treated as a fourth infrastructure campaign. See the
-[release checklist](../portfolio/release-readiness.md). Owner acceptance
-and release authorization remain pending. Phase 2 is deferred. D1 remains
-CONDITIONAL and paused. ADR-0006 remains PROPOSED. Production and
-post-restore mutation remain NO-GO.
+**P8.6 / Stage 9.C OWNER ACCEPTED & CLOSED.** On 2026-12-03 the Owner
+accepted the bounded nonproduction scope and closed Phase 1, including the
+Stage 9 Product Completion Campaign. Learning & Demonstration Mode is active.
+
+[PR #65](https://github.com/Iliya-Tsvibel/adaptive-agentops/pull/65) published
+source version `0.2.0rc1` through protected squash
+`bff465c9ffa49a2b2a8e61374cc1ad98d2263d08`, tree
+`5fa6292aa60a16d26b1645ea384dc7943bf508ba`. The independent exact-tree
+review returned Security GO, Correctness GO and artifact integrity PASS.
+Repairs used 0/2. [Mandatory PR CI](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/47080081940/job/144161411449)
+reported 1,989 passed and one warning on checkout
+`a0f7da2fcd688d270e69390bb1bf957cf01d970f`, whose tree matched the squash.
+P8.5 native results above remain tied to their original runtime revision.
+Browser clicks and interactive Passport downloads remain unverified.
+[PR #55](https://github.com/Iliya-Tsvibel/adaptive-agentops/pull/55) was closed
+as superseded after verification of its head and the replacement Interview Lab.
+
+The squash and tree above remain the accepted Phase 1 runtime and evidence
+baseline. Subsequent documentation revisions record acceptance without
+extending it to a new runtime. Phase 2 is deferred. D1 is conditional and
+paused. ADR-0006 remains proposed. Production and post-restore mutation
+remain NO-GO. See the [release checklist](../portfolio/release-readiness.md)
+for the separate distribution gates.

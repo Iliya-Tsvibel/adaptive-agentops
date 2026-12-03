@@ -1,5 +1,7 @@
 # Stage 6 technical assessment
 
+> Historical assessment prepared before the [later Stage 6 Owner decision](campaigns/stage6-k8s-gitops-progress.md). Pending language and the proposed MasterBrief text below describe the original checkpoint.
+
 **TECHNICALLY COMPLETE FOR NARROWED SCOPE — PENDING OWNER ACCEPTANCE.
 Production NO-GO.**
 

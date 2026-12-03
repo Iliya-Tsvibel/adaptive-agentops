@@ -5,6 +5,8 @@ workflow exercises the scoped proposal-admission contract and reruns the
 accepted Stage 4.1 harness against the same checkout. Ordinary PR CI exercises
 deterministic tests. Production remains NO-GO.
 
+> The opening gate describes this historical checkpoint. See the [Stage 4 ledger](campaigns/stage4-progress.md) for later native evidence and Owner acceptance. This record grants no run authority.
+
 ## Trust and staging
 
 The workflow accepts a fresh owner dispatch from `main` in

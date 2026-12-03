@@ -1,5 +1,7 @@
 # Adaptive AgentOps — Interview Lab (Stages 0–9)
 
+**Phase 1 is Owner accepted and closed.** Use this index in Learning & Demonstration Mode. See the [Phase 1 ledger](../campaigns/stage8-progress.md) for the accepted source and evidence baseline.
+
 **Purpose:** study the engineering choices, failure paths, security guarantees and evidence of the local project. These are *learning notes*, not new normative architecture decisions or claims of production readiness.
 
 **Study order:**

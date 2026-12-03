@@ -33,7 +33,7 @@ ACCEPTED means the owner accepted that specific historical scope. For Stage
 | Which results are native? | Stage 4 has distinct-UID native evidence. Stage 5 is synthetic offline. Stage 6.E has 7 native markers on its exact acceptance runtime revision and separate ordinary tests. | ACCEPTED historical scopes · [Stage 4](../stage4-acceptance.md) · [Stage 5](../stage5-acceptance.md) · [Stage 6.E ledger](../campaigns/stage6e-progress.md) |
 | What blocks production? | Remote identity, multi-tenancy, production deployment isolation, recovery, tamper-resistant auditing and real external effect semantics remain outside the accepted local scope. | DEFERRED · [ADR-0002](../decisions/ADR-0002-stage6-evidence-bridge.md) |
 
-## P8.4 Compose candidate observations
+## P8.4 Compose Builder observations
 
 | Question | Builder-observed evidence | Limit |
 | --- | --- | --- |
@@ -42,7 +42,10 @@ ACCEPTED means the owner accepted that specific historical scope. For Stage
 | What happens when evidence is unavailable? | Stopping the Reader produced explicit investigation abstention and a failed Gateway result. | The read-only demo makes no durable recovery claim. |
 | Can an operator inspect actual decisions? | The local Operator API returned recent redacted Gateway rows and a Passport derived from those rows. | Audit is ephemeral, host-admin accessible and limited to 100 rows per export. |
 
-These are candidate observations under the [P8.4 runtime contract](../tasks/stage8/product-runtime.md). Independent advisory review and formal acceptance remain pending.
+These Builder observations retain their original evidence scope under the
+[P8.4 runtime contract](../tasks/stage8/product-runtime.md). The final P8.4
+review, verified squash and Owner acceptance are in the
+[campaign ledger](../campaigns/stage8-progress.md).
 
 ## Accepted integrated profiles
 

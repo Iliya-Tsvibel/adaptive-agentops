@@ -90,7 +90,10 @@ historical lookup and durable inspection audit. IPC and peer checks in
 that test are modeled. A read-only pre-effect SQLite copy passed integrity
 checks while lacking the later claim. The test performs no restoration.
 
-### Remaining acceptance gate
+### Historical native acceptance gate
+
+The following gate and proposed update describe the pre-acceptance checkpoint.
+The Owner closure above records the later decision.
 
 The existing native staging allowlists exclude Stage 7 source. A new or
 materially changed privileged profile requires separate owner authorization

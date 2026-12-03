@@ -1,5 +1,8 @@
 # Adaptive AgentOps Stage 4 autonomous completion campaign
 
+> Historical contract for the closed Stage 4 campaign. Its grants and unused
+> run budget expired at closure. See the [Stage 4 ledger](stage4-progress.md).
+
 The repository owner authorized this campaign on 2026-11-25 for
 `Iliya-Tsvibel/adaptive-agentops`. The scope is local, nonproduction
 implementation and verification of accepted ADR-0001 decisions D01–D10.

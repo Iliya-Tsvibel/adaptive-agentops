@@ -5,6 +5,8 @@ Formal owner acceptance is pending.**
 [Independent evidence checkpoint](https://github.com/Iliya-Tsvibel/adaptive-agentops/pull/21)
 · [Native job](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/45681467288/job/139442818846)
 
+> The opening gate describes this historical checkpoint. See the [Stage 4 ledger](campaigns/stage4-progress.md) for later native evidence and Owner acceptance. This record grants no run authority.
+
 [OS-bound dispatch contract](tasks/stage4/4.5-os-bound-dispatch-contract.md)
 · [Stage 4.4 native acceptance plan](stage44-native-acceptance.md)
 

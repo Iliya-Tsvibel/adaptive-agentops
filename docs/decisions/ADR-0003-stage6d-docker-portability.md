@@ -1,5 +1,7 @@
 # ADR-0003 — Docker Security Portability
 
+> Historical decision text. The [later Stage 6 Owner decision](../campaigns/stage6-k8s-gitops-progress.md) records acceptance of the bounded lab and retains the Docker hybrid evidence at its original revision.
+
 **TECHNICALLY REVIEWED AND TESTED. Formal owner acceptance pending. Production NO-GO.**
 
 Evaluate a hybrid nonproduction profile on a disposable Linux VM. Only the

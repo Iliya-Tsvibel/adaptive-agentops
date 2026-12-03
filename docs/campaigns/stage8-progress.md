@@ -42,7 +42,30 @@ the PR, the eligible [PR CI job](https://github.com/Iliya-Tsvibel/adaptive-agent
 passed with 1,982 tests and one warning. Required branch protection remained
 active. The historical approval-window setup error remains unexplained.
 
-**P8.5 / Stage 9.B candidate.** See the
-[Kubernetes lab contract](../tasks/stage8/kubernetes-product-lab.md).
-P8.6 is deferred. D1 remains CONDITIONAL and paused. ADR-0006 remains
-PROPOSED. Production and post-restore mutation remain NO-GO.
+**P8.5 OWNER ACCEPTED & CLOSED** for the bounded disposable, read-only,
+nonproduction Kubernetes and GitOps profile.
+[PR #64](https://github.com/Iliya-Tsvibel/adaptive-agentops/pull/64) merged at
+`fd7a4d84f7af2f2e40731d31e0d7fb37cb1f99b1`, tree
+`612812575b136a6beeaaf3913f3b7a0376d888db`. Independent Security and
+Correctness GO after repair 1/2. [Mandatory PR CI](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/46948807370/job/143704237984)
+reported 1,989 passed and one warning. The single authorized
+[native GitHub job](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/46949796783/job/143707574038)
+passed on the squash merge, including TokenReview, bypass and subject
+denials, malformed-evidence abstention, Argo reconciliation, admission
+denial and cleanup. The independent reviewer did not rerun the cluster
+or full suite. An earlier Builder authorized investigation abstained for
+an unresolved reason.
+
+The P8.5 PR check initially did not appear. A metadata-only reopen and
+empty fast-forward preserved the tree and patch. Runs for both heads
+eventually appeared. GitHub's documented Actions and Webhooks degradation
+is the strongest supported explanation, without a per-event trace proving
+causation. No separate Python dispatch supplied the mandatory gate.
+
+**P8.6 / Stage 9.C release candidate.** The portfolio and interview
+objectives of the historical Stage 9 plan are consolidated here rather than
+treated as a fourth infrastructure campaign. See the
+[release checklist](../portfolio/release-readiness.md). Owner acceptance
+and release authorization remain pending. Phase 2 is deferred. D1 remains
+CONDITIONAL and paused. ADR-0006 remains PROPOSED. Production and
+post-restore mutation remain NO-GO.

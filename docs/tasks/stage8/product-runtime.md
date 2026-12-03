@@ -1,9 +1,10 @@
 # P8.4 integrated product runtime
 
-Stage 9.A / P8.4 is the integrated product runtime. Stage 9.B / P8.5 is
-the automated Kubernetes and GitOps lab. Stage 9.C / P8.6 is the portfolio
-release and interview consolidation. The latter two require separate Owner
-GO after predecessor acceptance. Phase 2 cloud and commercial work is deferred.
+Stage 9.A / P8.4 is Owner accepted for the bounded local Compose profile.
+Stage 9.B / P8.5 is the separately accepted Kubernetes lab. Stage 9.C /
+P8.6 prepares the portfolio candidate. Historical evidence below remains
+bound to the original runs. The closure record is in the
+[Stage 8 ledger](../../campaigns/stage8-progress.md).
 
 The baseline is commit `6e7f65b7b0acaf7fc9899592971239090d9f091f`, tree
 `766aa654aedb9c749b1f236ce8e9871ec960ec13`. This candidate adds a read-only

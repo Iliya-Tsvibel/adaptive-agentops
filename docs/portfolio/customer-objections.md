@@ -43,3 +43,15 @@ ACCEPTED means the owner accepted that specific historical scope. For Stage
 | Can an operator inspect actual decisions? | The local Operator API returned recent redacted Gateway rows and a Passport derived from those rows. | Audit is ephemeral, host-admin accessible and limited to 100 rows per export. |
 
 These are candidate observations under the [P8.4 runtime contract](../tasks/stage8/product-runtime.md). Independent advisory review and formal acceptance remain pending.
+
+## Accepted integrated profiles
+
+| Question | Observed result and limit |
+| --- | --- |
+| Does HTTP success prove acquisition? | The P8.4 Reader returned HTTP 200 with an empty object. Gateway recorded policy ALLOW and execution FAILED. Agent abstained. |
+| Can a reachable Agent bypass Reader scope? | The P8.5 native run tested direct bypass denial and a valid wrong-subject token without extra protected reads. This demonstrates authorization; enforced network isolation is unverified. |
+| Can Git grant workload authority? | P8.5 Argo reconciled scoped metadata, while RBAC and independent admission rejected a Pod-template change by the scoped identity. |
+| What can a technical evaluator reproduce? | The local Compose checkout demonstrates synthetic reads, denial, audit and Passport. The separate kind lab demonstrates native identity and GitOps. Durable recovery and production operation remain outside scope. |
+
+[Profile architecture](../architecture/product-mvp.md) ·
+[Accepted evidence](../campaigns/stage8-progress.md)

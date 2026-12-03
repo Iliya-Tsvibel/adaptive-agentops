@@ -90,7 +90,7 @@
 
 For each story: (a) draw the data and trust-boundary flow, (b) open one accepted source module and one failure-path test, (c) explain the reason for the design in 60 seconds, (d) demonstrate one negative test, (e) state the residual risk unprompted.
 
-The comprehensive Stages 0–9 combined interview cheat sheet is deferred until the post-Stage-9 Work review.
+Use the [Stages 0–9 Interview Lab index](README.md) for the consolidated study path in Learning & Demonstration Mode.
 
 ## P8.4 · HTTP success concealed malformed evidence
 

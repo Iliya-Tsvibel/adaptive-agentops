@@ -7,10 +7,12 @@ incident evidence, with an audit commit before each permitted read.
 
 ## Phase 1 status and roadmap
 
-Stages 0–7 and P8.1–P8.5 are closed within their accepted scopes. Stage 9.C
-/ P8.6 prepares the `0.2.0rc1` portfolio release candidate. Formal acceptance,
-distribution rights and release authorization remain pending. Phase 2 and
-D1 remain deferred. [Stage 8 ledger](docs/campaigns/stage8-progress.md) ·
+On 2026-12-03 the Owner accepted P8.6 and closed Phase 1, including the
+Stage 9 Product Completion Campaign, for the bounded nonproduction scope.
+Learning & Demonstration Mode is active. The accepted source is
+`0.2.0rc1` at `bff465c9ffa49a2b2a8e61374cc1ad98d2263d08`. Tags, GitHub
+Releases, packages and OCI distribution remain unauthorized. Phase 2 is
+deferred. D1 is conditional and paused. [Stage 8 ledger](docs/campaigns/stage8-progress.md) ·
 [Release checklist](docs/portfolio/release-readiness.md)
 
 | Supported demonstration profile | What to use it for | Evidence |
@@ -386,7 +388,13 @@ prompt-injection immunity.
 
 ## CI and evidence
 
-[GitHub Actions](.github/workflows/ci.yml) runs on pushes and pull requests to `main`, on Ubuntu with Python 3.12.
+[GitHub Actions](.github/workflows/ci.yml) runs on pull requests targeting
+`main` and on manual dispatch. On an Ubuntu runner, the job uses a
+digest-pinned Python 3.12 container to download binary wheels from PyPI
+with SHA-256 verification against the CI requirements file. A separate
+container with networking disabled installs the project and its test
+dependencies from the checkout and downloaded wheels without using a
+package index, then runs pytest sequentially.
 It installs `.[dev]` and runs `python -m pytest -q` sequentially, with a ten-minute job timeout, read-only repository permissions, SHA-pinned actions, and checkout credential persistence disabled.
 
 Tests exercise policy rejection, malformed inputs, expiry, scope binding, competing reservations, replay prevention, transaction and audit failures, interruptions, adapter limits, and the real loopback restart workflow.

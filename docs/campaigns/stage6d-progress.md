@@ -1,5 +1,7 @@
 # Stage 6.D campaign
 
+> Historical Docker checkpoint. See the [later Stage 6 Owner decision](stage6-k8s-gitops-progress.md) for the accepted scope. The original budget is closed.
+
 The owner authorized bounded engineering from verified main
 `be0f0237725068c4cedc19e713c197297e6ee5fe`. Production remains **NO-GO**.
 Formal acceptance remains with the owner.

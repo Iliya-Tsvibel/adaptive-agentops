@@ -1,5 +1,7 @@
 # Stage 6.D Docker Security Portability technical assessment
 
+> Historical technical assessment. The [later Stage 6 Owner decision](campaigns/stage6-k8s-gitops-progress.md) accepted the bounded lab and preserved this exact Docker evidence separately.
+
 **Formal owner acceptance pending. Production NO-GO.**
 
 ## Evaluated scope

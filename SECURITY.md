@@ -75,8 +75,10 @@ The Compose and Kubernetes contracts scope their own synthetic evidence.
 Network isolation with an enforcing CNI, issued token lifetime, live expiry
 and rotation, durable audit recovery, trusted restoration, reviewer write
 isolation, and credential-free Builder isolation remain unverified.
-The release candidate preserves the runtime profiles and their trust roots.
-Public distribution requires a separate Owner decision and authorization.
+The Owner accepted the bounded nonproduction Phase 1 scope and closed it on
+2026-12-03. Learning & Demonstration Mode uses the `docs/campaigns/stage8-progress.md`.
+Source publication preserves the runtime profiles and trust roots. Packages,
+OCI distribution, tags and GitHub Releases require separate Owner authorization.
 
 ## Guardrails and escalation
 

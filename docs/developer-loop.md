@@ -10,6 +10,15 @@ independent review, and specific owner authorization. The owner retains formal m
 Runtime human approval for Control Plane mutations remains mandatory.
 Production remains NO-GO.
 
+## Current operating mode
+
+Phase 1 is Owner accepted and closed. Learning & Demonstration Mode is
+active. The supervised process below describes the verified P8.6 workflow
+and applies to future work only under a separately authorized task contract.
+The `docs/campaigns/stage8-progress.md` identifies the accepted
+runtime baseline. Documentation maintenance leaves its evidence attribution
+unchanged.
+
 ## Task contracts
 
 Before editing, record the approved base SHA, objective, file allowlist,

@@ -2,12 +2,14 @@
 
 Stage 9.A / P8.4 is Owner accepted for the bounded local Compose profile.
 Stage 9.B / P8.5 is the separately accepted Kubernetes lab. Stage 9.C /
-P8.6 prepares the portfolio candidate. Historical evidence below remains
-bound to the original runs. The closure record is in the
+P8.6 and Phase 1 are Owner accepted and closed. Learning & Demonstration
+Mode is active. This contract preserves the original P8.4 scope and
+evidence. The closure record is in the
 [Stage 8 ledger](../../campaigns/stage8-progress.md).
 
-The baseline is commit `6e7f65b7b0acaf7fc9899592971239090d9f091f`, tree
-`766aa654aedb9c749b1f236ce8e9871ec960ec13`. This candidate adds a read-only
+The original P8.4 Builder baseline was commit
+`6e7f65b7b0acaf7fc9899592971239090d9f091f`, tree
+`766aa654aedb9c749b1f236ce8e9871ec960ec13`. P8.4 added a read-only
 Compose flow from browser to Operator, Stage 7 Agent, Gateway and Reader.
 The Stage 7 pipeline generates a source-attributed synthetic investigation
 from the actual Reader responses. Simulated restart proposals are untrusted

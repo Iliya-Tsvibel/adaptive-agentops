@@ -4,7 +4,9 @@ Stage 9.B ports the Owner-accepted P8.4 read-only product to kind. P8.5 is
 Owner accepted for its bounded disposable profile. PR #64, mandatory CI,
 the verified merge tree, and the one authorized GitHub native run are
 recorded in the [Stage 8 ledger](../../campaigns/stage8-progress.md).
-P8.6 prepares release readiness. Phase 2 remains deferred.
+P8.6 and Phase 1 are Owner accepted and closed. Learning & Demonstration
+Mode is active. This contract documents the accepted profile and historical
+run authority. Phase 2 remains deferred.
 
 ## Runtime and trust
 
@@ -73,6 +75,7 @@ private work directory. Shared caches remain outside the cleanup scope.
 
 The GitHub integration workflow is dispatch-only, Owner-gated and bound to
 an exact reviewed main SHA. It requires separate Owner run authorization
-after workflow review. P8.4 browser JavaScript/download checks move to
-P8.6. Durable recovery and production security remain outside Phase 1.
+after workflow review. P8.4 browser interaction and Passport download
+remain unverified at Phase 1 closure. Durable recovery and production security
+remain outside Phase 1.
 The historical approval-window fixture error is unresolved.

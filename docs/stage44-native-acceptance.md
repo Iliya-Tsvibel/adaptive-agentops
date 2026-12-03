@@ -4,6 +4,8 @@
 [Protected Controller state contract](tasks/stage4/4.4-protected-controller-state-contract.md)
 · [Stage 4.3 native evidence plan](stage43-native-acceptance.md)
 
+> The opening gate describes this historical checkpoint. See the [Stage 4 ledger](campaigns/stage4-progress.md) for later native evidence and Owner acceptance. This record grants no run authority.
+
 ## Preconditions and command
 
 Apply the campaign preflight to the exact reviewed, CI-tested and merged

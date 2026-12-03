@@ -7,6 +7,8 @@ supply no distinct-UID or protected-runner acceptance evidence.
 [Stage 4.3 contract](tasks/stage4/4.3-operator-delegation-contract.md)
 · [Stage 4.2 acceptance](stage42-native-acceptance.md)
 
+> The opening gate describes this historical checkpoint. See the [Stage 4 ledger](campaigns/stage4-progress.md) for later native evidence and Owner acceptance. This record grants no run authority.
+
 ## Prerequisites and command
 
 Use a separately authorized fresh dispatch for the exact reviewed and merged

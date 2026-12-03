@@ -1,7 +1,9 @@
 # Stage 6 completion campaign
 
-**Technically complete for the narrowed scope. Formal owner decision pending.
-Production NO-GO.**
+**Historical narrowed-scope checkpoint. Production NO-GO.** The table below
+records the original proposal and evidence. The later
+[Stage 6 Owner decision](stage6-k8s-gitops-progress.md) accepted and closed
+the bounded disposable lab. This checkpoint grants no execution authority.
 
 The owner authorized bounded Docker, Kubernetes and GitOps engineering and
 publication from verified GitHub main

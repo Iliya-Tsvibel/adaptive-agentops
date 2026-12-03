@@ -1,12 +1,14 @@
 # Adaptive AgentOps engineering instructions
 
-Stages 0–7 are closed within their accepted scopes. See the historical [Stage 4 progress ledger](docs/campaigns/stage4-progress.md). P8.1–P8.5 are Owner accepted
+Stages 0–7 are closed within their accepted scopes. See the historical [Stage 4 progress ledger](docs/campaigns/stage4-progress.md). P8.1–P8.6 are Owner accepted
 and closed within the scopes in `docs/campaigns/stage8-progress.md`.
 
 Phase 1 is product-first. Stage 9.A is P8.4 Integrated Product Runtime,
 Stage 9.B is P8.5 Automated Kubernetes & GitOps Lab, and Stage 9.C is P8.6
-Portfolio Release. P8.6 is active; release publication requires separate
-Owner authorization and a distribution decision. Phase 2 is deferred.
+Portfolio Release. The Owner accepted P8.6 and closed Phase 1 on 2026-12-03.
+Learning & Demonstration Mode is active for the bounded nonproduction scope.
+Phase 2 is deferred. Tags, GitHub Releases, packages and OCI distribution
+require separate Owner authorization. `docs/campaigns/stage8-progress.md`
 
 DevLoop D1 is conditional and paused. The current workflow is supervised
 Builder, independent advisory review, and trusted Owner publication.

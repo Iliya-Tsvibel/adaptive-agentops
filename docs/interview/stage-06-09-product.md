@@ -7,7 +7,7 @@
 | 8 · Access and identity | P8.1 verifies a narrower resource scope. P8.2 isolates principals and scopes offline. P8.3 observes native TokenRequest/TokenReview on the original tree, then evaluates the repaired verifier offline. | [P8.1–P8.3 evidence](../campaigns/stage8-progress.md) |
 | 9.A · P8.4 product runtime | FastAPI Operator, Agent, Gateway, and Reader form a read-only slice. Compose pins peer TLS and uses pair credentials. SQLite records authorization and validated execution separately. | [PR #63 and acceptance](../campaigns/stage8-progress.md), [Compose contract](../tasks/stage8/product-runtime.md) |
 | 9.B · P8.5 Kubernetes runtime | Separate workloads use projected service-account tokens, native TokenReview, narrow RBAC and restricted metadata reconciliation. Kubernetes admission independently constrains Git intent. | [PR #64 and acceptance](../campaigns/stage8-progress.md), [native job](https://github.com/Iliya-Tsvibel/adaptive-agentops/actions/runs/46949796783/job/143707574038) |
-| 9.C · P8.6 portfolio | Bind verification to the candidate tree and historical evidence to its original revision. Licensing, acceptance, publication and distribution remain separate gates. | [Release readiness](../portfolio/release-readiness.md) |
+| 9.C · P8.6 portfolio | Bind verification to the candidate tree and historical evidence to its original revision. The Owner accepted Phase 1 after protected source publication and mandatory PR CI. Licensing and distribution remain separate gates. | [Release readiness](../portfolio/release-readiness.md) |
 
 ## Walk through the demo
 
@@ -41,6 +41,7 @@ Passport. Explain the trust boundary using the
   Independent advisory review is revision-specific evidence.
 
 Stage 6 facts were cross-checked against the accepted assessment and
-[PR #55](https://github.com/Iliya-Tsvibel/adaptive-agentops/pull/55). Its
-separate PR remains untouched. Current supervised practice supersedes
+[PR #55](https://github.com/Iliya-Tsvibel/adaptive-agentops/pull/55). The PR
+was closed as superseded after main contained this replacement guide and
+the accepted Stage 6 assessment. Current supervised practice supersedes
 historical automation proposals.
